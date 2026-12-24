@@ -1,0 +1,182 @@
+# Shared layout and data for the UGC Kickstarter static site.
+# Run:  python3 tools/build.py   (writes the .html files into the repo root)
+
+SITE = "https://www.ugckickstarter.com"
+BOOK = "https://ugckickstarter.com/book-a-call"      # Maxed booking form (root domain stays as is)
+VSL = "https://use.ugckickstarter.com/start"         # free training video page
+IG = "https://www.instagram.com/blaze_shetler/"
+YT = "https://www.youtube.com/@blaze_shetler"
+
+# Set to False once the yellow placeholders in the legal pages are filled in and a lawyer has reviewed them.
+SHOW_DRAFT_BAR = True
+
+META_DISCLAIMER = ("This website is not endorsed by, affiliated with, or associated with Meta Platforms, Inc. "
+                   "(formerly Facebook, Inc.). Facebook is a trademark of Meta Platforms, Inc.")
+EARNINGS_DISCLAIMER = ("IMPORTANT: Results are not typical. We do not guarantee any specific income, sales, or financial results. "
+                       "Your results depend on effort, experience, market conditions, and individual circumstances. "
+                       "Past performance does not guarantee future results. Testimonials represent individual experiences and are not typical.")
+
+def ph(t):
+    return f'<span class="ph">[{t}]</span>'
+
+OVAL = ('<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" '
+        'd="M104 5 C 160 4 197 15 196 31 C 195 48 148 57 98 56 C 46 55 4 46 5 29 C 6 13 52 6 112 6 C 128 6 142 7 154 9"/></svg>')
+
+def hl(t):
+    return f'<span class="hl">{t}{OVAL}</span>'
+
+NAV = [("index.html", "Home"), ("program.html", "The program"), ("blaze.html", "Meet Blaze"),
+       ("results.html", "Results"), ("how-it-works.html", "How it works"), ("faq.html", "FAQ"), ("contact.html", "Contact")]
+
+def header(cur):
+    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{t}</a>' for h, t in NAV)
+    return f'''<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="UGC Kickstarter home"><span class="mark">UGC</span><span>Kickstarter<small>by Blaze Shetler</small></span></a>
+<nav class="nav" id="nav" aria-label="Main">{links}<a class="btn btn-primary btn-sm" href="{BOOK}">Book your free call</a></nav>
+<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div></header>'''
+
+def footer():
+    org = f'UGC Kickstarter is operated by {ph("COMPANY LEGAL NAME")}, {ph("COMPANY ADDRESS")}.'
+    return f'''<footer class="ftr"><div class="wrap">
+<div class="ftr-grid">
+<div><a class="logo" href="index.html"><span class="mark">UGC</span><span>Kickstarter<small>by Blaze Shetler</small></span></a>
+<p class="about">Coaching, training and deal placement for people with full-time jobs who want to get paid for UGC. No followers needed.</p></div>
+<div><h4>Explore</h4><ul><li><a href="program.html">The program</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="results.html">Results</a></li><li><a href="blaze.html">Meet Blaze</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+<div><h4>Follow the journey</h4><ul><li><a href="{YT}" rel="noopener" target="_blank">YouTube</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram</a></li><li><a href="{VSL}">Free training</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="earnings-disclaimer.html">Earnings Disclaimer</a></li><li><a href="meta-disclaimer.html">Meta Disclaimer</a></li><li><button class="cookie-link" data-cookie-settings>Cookie settings</button></li></ul></div>
+</div>
+<div class="legalbox">
+<p><b>Earnings disclaimer.</b> {EARNINGS_DISCLAIMER}</p>
+<p><b>Meta disclaimer.</b> {META_DISCLAIMER}</p>
+<p>{org}</p>
+<p>&copy; 2026 UGC Kickstarter. All rights reserved.</p>
+</div></div></footer>
+<div class="mbar"><a class="btn btn-primary" href="{BOOK}">Book your free call</a></div>
+<script src="assets/site.js" defer></script>'''
+
+def page(fname, title, desc, body, cur=None, extra_head=""):
+    url = f"{SITE}/{'' if fname == 'index.html' else fname}"
+    return f'''<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="UGC Kickstarter">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+{extra_head}</head>
+<body>
+<a href="#main" class="sr" style="position:absolute;left:-9999px">Skip to content</a>
+{header(cur or fname)}
+<main id="main">
+{body}
+</main>
+{footer()}
+</body></html>'''
+
+def cta_band(title=None, text=None):
+    title = title or f'Ready to find out if this is <span class="serif">a fit for you?</span>'
+    text = text or "Book a free call. We talk about your situation, your goals and your schedule, and we tell you honestly whether UGC Kickstarter makes sense for you."
+    return f'''<section><div class="wrap"><div class="cta rv"><h2>{title}</h2><p>{text}</p>
+<div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{BOOK}">Book your free call</a><a class="btn btn-ghost" href="{VSL}" style="background:transparent;color:#fff;border-color:#59544c">Watch the free training</a></div>
+<div class="assure"><span>Free call</span><span>No pressure</span><span>Honest answer on fit</span></div></div></div></section>'''
+
+def disc_box(extra=""):
+    return f'<div class="disc rv"><b>Results are individual.</b> {EARNINGS_DISCLAIMER} {extra}</div>'
+
+def video(yid, title, cap, sub):
+    return f'''<div class="rv"><div class="vid" data-yt="{yid}" data-title="{title}"><button type="button" aria-label="Play video: {title}"><span class="play"></span><b>{title}</b><small>Loads from YouTube when you press play</small></button></div>
+<p class="vcap"><b>{cap}</b> {sub}</p></div>'''
+
+# ---------- proof screenshots ----------
+# key: (file, name, caption, tall)
+PROOF = {
+ "mmiret-1.6m": ("mmiret-higgsfield-1-6m", "mmiret", "One campaign video hit 1.6M views. $4,550 from that single video.", False),
+ "mmiret-10k": ("mmiret-first-10k-month", "mmiret", "Shared his first $10K month, with the month only half over.", False),
+ "rachel-10k": ("rachel-first-10k-month", "Rachel Bammel", "Officially hit her first $10K month.", False),
+ "rachel-5": ("rachel-5-brands-5k-retainers", "Rachel Bammel", "One week in: contracts with 5 brands and $5K in monthly retainers, plus 13 brands sending free product.", False),
+ "rachel-2m": ("rachel-2m-views", "Rachel Bammel", "Hit her second 2M+ view campaign video in a single month.", False),
+ "rachel-focus": ("rachel-6k-and-3k", "Rachel Bammel", "Cut back to two campaigns, focused on her content, and reached the highest payout in the brand.", False),
+ "malik-8k": ("malik-8k-45-days", "Malik", "Around $8K after 45 days, almost 200 submissions sent.", False),
+ "malachi-5800": ("malachi-5800-month", "Malachi Moak", "Four campaigns and $5,800 in monthly income, aiming higher.", False),
+ "samuel": ("samuel-2400-10-days", "Samuel E Lamph", "Made $2,400 in 10 days from a mix of one-off and campaign work.", False),
+ "sam-e": ("sam-ellsworth-3-campaigns", "Sam Ellsworth", "Signed onto 3 campaigns: Motion $30, Higgsfield $55 and Invo $35 per video.", False),
+ "brandon": ("brandon-3000-retainers", "Brandon", "In his first week: deals lined up for $3,000 in retainers, plus a Higgsfield campaign.", True),
+ "brandon-2": ("brandon-3-campaigns", "Brandon", "Two weeks into the program and already signed onto 3 campaigns at once.", False),
+ "gannon": ("gannon-agency-hire", "Gannon Dykstra", "Hired by an agency to manage 3 different campaigns.", False),
+ "paul-400": ("paul-trial-400", "Paul Sinkuc", "A $0 trial turned into $400+ in five days after staying consistent.", True),
+ "paul-3": ("paul-new-deals", "Paul Sinkuc", "Reset his brand deals and came back to 3 new ones, with campaign managers reaching out.", False),
+ "dj": ("dj-last-blue-collar-day", "@djcdstunwanted", "Finished his last blue collar workday. Full-time UGC starts today.", False),
+ "stu-4": ("student-reset-4-campaigns", "UGC Kickstarter student", "Signed 4 campaigns for a total retainer value of $4,550.", True),
+ "stu-28": ("student-2-8k-retainers", "UGC Kickstarter student", "Closed another $2.8K across 3 retainers.", False),
+}
+
+def fig(key):
+    f, name, cap, tall = PROOF[key]
+    return (f'<figure class="rv{" tall" if tall else ""}"><div class="img"><img src="img/proof/{f}.webp" alt="Screenshot from {name}: {cap}" loading="lazy"></div>'
+            f'<figcaption><b>{name}</b><span>{cap}</span></figcaption></figure>')
+
+REVIEWS = [
+ ("Rachel Bammel", "@sweetlifewithrach", "Makes it so easy to get started! It's so easy to start making money your first month and the consistent support and opportunities are amazing. Through Blaze, I was put into a deal that helped me make over $12k my third month in UGC. I highly recommend!"),
+ ("Lucas Graham", "@lucasmaxgraham", "just made $600 after 4 days of joining. the opportunities and knowledge on how to ACTUALLY make money is unbelievable. blaze and UGC Kickstarter will be the reason I cash collect 5k this month"),
+ ("Malachi Moak", "@malachimoak", "I got paid $600 just 2 days after joining, highly recommend this to anyone!"),
+ ("Samuel E Lamph", "@samlamph", "Made my money back first month crazy information and great resources"),
+ ("Talon Sisk", "@sisktalon", "Best investment I've ever made"),
+]
+
+def review_card(r):
+    n, h, t = r
+    ini = "".join(w[0] for w in n.split()[:2]).upper()
+    return (f'<div class="card quote rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>&ldquo;{t}&rdquo;</p>'
+            f'<div class="who"><div class="avatar">{ini}</div><div><b>{n}</b><span>{h} &middot; review on Whop</span></div></div></div>')
+
+# ---------- FAQ ----------
+FAQ = [
+ ("Getting started", [
+  ("Is this legit, or is it a scam?", "<p>It is a fair question and you should ask it. We would rather you check than trust us blindly. You can see real students, real screenshots and full video interviews on the <a href=\"results.html\">Results page</a>, and you can talk to us on a free call before you decide anything. We also tell you plainly that no result is guaranteed.</p>"),
+  ("Do I need followers or an audience?", "<p>No. Brands pay UGC creators for the videos they make, not for the size of their following. You will not be building a personal brand or posting for an audience in this program.</p>"),
+  ("Do I need experience, or to be confident on camera?", "<p>No experience needed. Confidence on camera comes from reps. The training walks you through it step by step, and you build your portfolio with demo videos before a brand ever sees your work.</p>"),
+  ("I work a full-time job. Will this fit around it?", "<p>That is who this is built for. Blaze started UGC while he still had his job, spending 1 to 2 hours after his shifts recording videos and making ads. We map the work around your schedule, not the other way around.</p>"),
+  ("Can I do this from outside the US?", "<p>It depends on the country and on the campaigns available. We check this with you on the call, so you do not pay for something that will not work where you live.</p>"),
+ ]),
+ ("Results and money", [
+  ("How fast can I start earning?", "<p>It varies, and we will not give you a date. Some students land their first paid deal in the first weeks, others take longer. What moves the needle is doing the work consistently and sending enough volume. Results are individual and not typical.</p>"),
+  ("Can you guarantee a result?", "<p>No, and be careful with anyone who does. A gym membership cannot guarantee you a six-pack if you do not show up. We give you the training, the portfolio support and direct deal placement. You still have to do the work.</p>"),
+  ("What does it cost?", "<p>The investment depends on the level of support you need. We share it on the call, once we know whether it is a fit. Payment plans are available.</p>"),
+  ("Will I make my money back?", "<p>We cannot promise that, and nobody honest can. Some students have said they made their investment back in the first month, you can read their words on the <a href=\"results.html\">Results page</a>. Others take longer. Your result depends on your effort, your consistency and your circumstances.</p>"),
+  ("Can I pay after I earn, or give you a percentage?", "<p>No. The program is a flat investment. It is not paid after you earn and we do not take a percentage of your deals.</p>"),
+  ("What if it does not work for me?", "<p>If you hit a wall, you are not on your own. You have coaching calls and a community to figure out what is blocking you. Terms about cancellations and refunds are in our <a href=\"terms.html\">Terms of Service</a>, and we walk through them on the call before you decide.</p>"),
+ ]),
+ ("Is UGC right for you?", [
+  ("Is UGC saturated?", "<p>Brands keep needing video ads and keep testing new creators. What stands out is not being one more creator, it is being someone who can make ads that sell a product. That is what we teach you to do.</p>"),
+  ("Can't I just learn this for free?", "<p>You can learn a lot for free, and Blaze shares plenty on <a href=\"" + YT + "\" target=\"_blank\" rel=\"noopener\">YouTube</a>. What free videos cannot do is place you on a paid deal, review your work, or keep you accountable. That is what the program adds.</p>"),
+  ("Who is this not for?", "<p>It is probably not for you if you want a guaranteed income, do not want to make videos, cannot commit a few focused hours each week, or could only afford it by putting yourself in financial hardship. If that is the case, we will say so on the call.</p>"),
+  ("What happens on the free call?", "<p>It is a conversation about your situation, your goals and your schedule. If it looks like a fit, we explain how the program works and what support you would get. If it is not a fit, we tell you that too. There is no pressure to decide on the spot.</p>"),
+ ]),
+]
+
+def faq_html(groups, only=None):
+    out = ""
+    for g, items in groups:
+        if only is not None:
+            items = [i for i in items if i[0] in only]
+            if not items: continue
+        if only is None:
+            out += f'<div class="faq-group">{g}</div>'
+        for q, a in items:
+            out += f'<details class="rv"><summary>{q}</summary><div class="ans">{a}</div></details>'
+    return out
+
+def faq_jsonld(groups, only=None):
+    import json
+    ents = []
+    for g, items in groups:
+        for q, a in items:
+            if only is None or q in only:
+                import re
+                ents.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}})
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ents}) + "</script>"
