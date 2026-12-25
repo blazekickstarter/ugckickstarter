@@ -38,7 +38,7 @@ OVAL = ('<svg viewBox="0 0 620 250" preserveAspectRatio="none" aria-hidden="true
 def hl(t):
     return f'<span class="hl">{t}{OVAL}</span>'
 
-NAV = [("index.html", "Home"), ("blaze.html", "Blaze Shetler"), ("program.html", "The program"),
+NAV = [("index.html", "Home"), ("program.html", "The program"), ("blaze.html", "Blaze Shetler"),
        ("results.html", "Results"), ("how-it-works.html", "How it works"), ("contact.html", "Contact")]
 
 def header(cur):
