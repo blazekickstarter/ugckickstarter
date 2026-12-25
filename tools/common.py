@@ -5,6 +5,7 @@ SITE = "https://www.ugckickstarter.com"
 BOOK = "https://ugckickstarter.com/book-a-call"      # Maxed booking form (root domain stays as is)
 VSL = "https://use.ugckickstarter.com/start"         # free training video page
 IG = "https://www.instagram.com/blaze_shetler/"
+TT = "https://www.tiktok.com/@blaze_shetler"
 YT = "https://www.youtube.com/@blaze_shetler"
 LOGO = "https://use.ugckickstarter.com/start/logo.webp"   # same logo as use.ugckickstarter.com/overview
 def yt_watch(yid, t=None):
@@ -12,6 +13,12 @@ def yt_watch(yid, t=None):
 
 # Set to False once the yellow placeholders in the legal pages are filled in and a lawyer has reviewed them.
 SHOW_DRAFT_BAR = True
+
+
+SOCIAL = (f'<div class="social">'
+ f'<a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>'
+ f'<a href="{TT}" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.4 1.7 4.2 4.2 4.4v3.1c-1.5.1-2.9-.4-4.2-1.2v6.1c0 3.2-2.4 5.6-5.5 5.6a5.5 5.5 0 0 1-5.6-5.6c0-3.3 2.8-5.8 6.2-5.5v3.2c-1.7-.4-3 .8-3 2.3 0 1.4 1.1 2.4 2.4 2.4 1.5 0 2.5-1.1 2.5-2.7V3h3z"/></svg></a>'
+ f'<a href="{YT}" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></div>')
 
 META_DISCLAIMER = ("This website is not endorsed by, affiliated with, or associated with Meta Platforms, Inc. "
                    "(formerly Facebook, Inc.). Facebook is a trademark of Meta Platforms, Inc.")
@@ -45,9 +52,8 @@ def footer():
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
 <div><a class="logo" href="index.html" aria-label="UGC Kickstarter home"><img class="logo-img" src="{LOGO}" alt="UGC Kickstarter" width="140" height="48"></a>
-<p class="about">Coaching, training and deal placement for people with full-time jobs who want to get paid for UGC. No followers needed.</p></div>
-<div><h4>Explore</h4><ul><li><a href="program.html">The program</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="results.html">Results</a></li><li><a href="blaze.html">Blaze Shetler</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
-<div><h4>Follow the journey</h4><ul><li><a href="{YT}" rel="noopener" target="_blank">YouTube</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram</a></li><li><a href="{VSL}">Free training</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<p class="about">Coaching, training and deal placement for people with full-time jobs who want to get paid for UGC. No followers needed.</p>{SOCIAL}</div>
+<div><h4>Explore</h4><ul><li><a href="program.html">The program</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="results.html">Results</a></li><li><a href="blaze.html">Blaze Shetler</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 <div><h4>Legal</h4><ul><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="earnings-disclaimer.html">Earnings Disclaimer</a></li><li><a href="meta-disclaimer.html">Meta Disclaimer</a></li><li><button class="cookie-link" data-cookie-settings>Cookie settings</button></li></ul></div>
 </div>
 <div class="legalbox">
@@ -144,7 +150,7 @@ FAQ = [
   ("Is this legit, or is it a scam?", "<p>Good question, and you should ask it. We would rather you check than trust us blindly. You can see real students, real screenshots and full video interviews on the <a href=\"results.html\">Results page</a>, and you can talk to us on a free call before you decide anything. We also tell you plainly that no result is guaranteed.</p>"),
   ("Do I need followers or an audience?", "<p>No. Brands pay UGC creators for the videos they make, not for the size of their following. You will not be building a personal brand or posting for an audience in this program.</p>"),
   ("Do I need experience, or to be confident on camera?", "<p>No experience needed. Confidence on camera comes from reps. The training walks you through it step by step, and you build your portfolio with demo videos before a brand ever sees your work.</p>"),
-  ("I work a full-time job. Will this fit around it?", "<p>That is who this is built for. I started UGC while I still had my job, spending 1 to 2 hours after my shifts recording videos and making ads. We map the work around your schedule, not the other way around.</p>"),
+  ("I work a full-time job. Will this fit around it?", "<p>That is who this is built for. I started UGC while I still had my job, spending 1 to 2 hours after my shifts recording videos and making ads. One student, Malachi, said in his interview that it was realistically about 10 hours a week in the month he hit $9.9K. Your hours will differ, and we map the work around your schedule, not the other way around.</p>"),
   ("Can I do this from outside the US?", "<p>It depends on the country and on the campaigns available. We check this with you on the call, so you do not pay for something that will not work where you live.</p>"),
  ]),
  ("Results and money", [
