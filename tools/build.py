@@ -105,17 +105,16 @@ home = f"""
 {disc_box()}
 </div></section>
 
-<section class="tint"><div class="wrap">
+<section class="tint" id="faq"><div class="wrap">
 <div class="sec-head center"><div class="eyebrow">Questions</div><h2>Got questions? <span class="serif">No problem!</span></h2></div>
-<div class="faq">{faq_html(FAQ, HOME_FAQ)}</div>
-<div class="btn-row" style="justify-content:center"><a class="btn btn-ghost" href="/faq/">Read all questions</a></div>
+<div class="faq">{faq_html(FAQ)}</div>
 </div></section>
 
 {cta_band()}
 """
 write("index.html", page("index.html", "UGC Kickstarter | Get paid for UGC around your 9 to 5",
      "UGC coaching and deal placement for people with full-time jobs. Build a portfolio and get placed on paid brand deals. No followers needed.",
-     home, extra_head=faq_jsonld(FAQ, HOME_FAQ)))
+     home, extra_head=faq_jsonld(FAQ)))
 
 # ====================== PROGRAM ======================
 program = f"""

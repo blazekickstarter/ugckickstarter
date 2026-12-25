@@ -37,8 +37,8 @@ OVAL = ('<svg viewBox="0 0 620 250" preserveAspectRatio="none" aria-hidden="true
 def hl(t):
     return f'<span class="hl">{t}{OVAL}</span>'
 
-NAV = [("index.html", "Home"), ("program.html", "The program"), ("blaze.html", "Blaze Shetler"),
-       ("results.html", "Results"), ("how-it-works.html", "How it works"), ("faq.html", "FAQ"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("blaze.html", "Blaze Shetler"), ("program.html", "The program"),
+       ("results.html", "Results"), ("how-it-works.html", "How it works"), ("contact.html", "Contact")]
 
 def header(cur):
     cur_attr = ' aria-current="page"'
@@ -55,7 +55,7 @@ def footer():
 <div class="ftr-grid">
 <div><a class="logo" href="/" aria-label="UGC Kickstarter home"><img class="logo-img" src="{LOGO}" alt="UGC Kickstarter" width="140" height="48"></a>
 <p class="about">Coaching, training and deal placement for people with full-time jobs who want to get paid for UGC. No followers needed.</p>{SOCIAL}</div>
-<div><h4>Explore</h4><ul><li><a href="/the-program/">The program</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/results/">Results</a></li><li><a href="/blaze-shetler/">Blaze Shetler</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="/the-program/">The program</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/results/">Results</a></li><li><a href="/blaze-shetler/">Blaze Shetler</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 <div><h4>Legal</h4><ul><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/earnings-disclaimer/">Earnings Disclaimer</a></li><li><a href="/meta-disclaimer/">Meta Disclaimer</a></li><li><button class="cookie-link" data-cookie-settings>Cookie settings</button></li></ul></div>
 </div>
 <div class="legalbox">
