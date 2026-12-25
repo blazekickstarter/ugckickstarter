@@ -31,9 +31,8 @@ p+p{margin-top:1em}
 
 /* hand drawn oval highlight */
 .hl{position:relative;display:inline-block;white-space:nowrap;z-index:0}
-.hl svg{position:absolute;left:-5%;top:-16%;width:110%;height:132%;z-index:-1;overflow:visible}
-.hl svg path{fill:none;stroke:var(--or);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 1.2s .4s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
+.hl svg{position:absolute;z-index:-1;overflow:visible;pointer-events:none}
+.hl svg path{fill:none;stroke:var(--or);stroke-width:3.2;stroke-linecap:round}
 
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -230,7 +229,7 @@ section{padding:64px 0}
 /* reveal */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hl svg path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* responsive */
 @media(max-width:940px){
@@ -265,12 +264,11 @@ section{padding:64px 0}
 /* self-hosted fonts (no Google request, GDPR friendly) */
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
-.hl svg path{vector-effect:non-scaling-stroke}
 
 /* overflow guards */
 html,body{overflow-x:clip}
 .legal table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-@media(max-width:760px){.hl svg{left:-3%;width:106%}.legal th,.legal td{min-width:130px}}
+@media(max-width:760px){.legal th,.legal td{min-width:130px}}
 
 /* logo image + simple list + testimonial (v2) */
 .logo-img{height:26px;width:auto;display:block}
@@ -301,3 +299,31 @@ html,body{overflow-x:clip}
 .social a:hover{background:var(--ink);color:#fff}
 .social svg{width:18px;height:18px}
 @media(max-width:900px){.ftr-grid{grid-template-columns:1fr}}
+
+/* video thumbnails */
+.vid button{background:#111}
+.vid button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid button::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.28))}
+.vid button .play{position:relative;z-index:1}
+
+/* bubbles (pain points + trust) */
+.bubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 24px}
+.bubble .ico{width:40px;height:40px;border-radius:50%;background:var(--peach2);color:var(--or-d);display:grid;place-items:center;font-weight:800;margin-bottom:16px;font-size:16px}
+.bubble h3{margin-bottom:8px;font-size:17.5px}
+.bubble p{font-size:15.5px;line-height:1.55}
+.bubble.q p{color:var(--ink);font-size:17px;font-weight:500;line-height:1.5}
+@media(max-width:940px){.bubbles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.bubbles{grid-template-columns:1fr}}
+
+/* results screenshots: equal size + lightbox */
+.proof .img{aspect-ratio:4/3;overflow:hidden;cursor:zoom-in;position:relative}
+.proof .img img{width:100%;height:100%;object-fit:contain;max-height:none}
+.proof .tall .img img{max-height:none}
+.proof .img::after{content:"Click to enlarge";position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .15s}
+.proof .img:hover::after{opacity:1}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(15,14,13,.9);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:14px;cursor:zoom-out}
+.lb.show{display:flex}
+.lb img{max-width:min(960px,94vw);max-height:80vh;width:auto;height:auto;border-radius:12px;background:#161514}
+.lb p{color:#fff;max-width:760px;text-align:center;font-size:15px}
+.lb button{position:absolute;top:16px;right:18px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}

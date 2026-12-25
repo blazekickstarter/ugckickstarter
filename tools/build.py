@@ -6,6 +6,21 @@ import legal
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 def write(fname, html):
+    # clean URLs: program.html -> /the-program/index.html ; the old *.html address becomes a redirect
+    url = URLMAP.get(fname)
+    if url and fname != "index.html":
+        d = os.path.join(ROOT, url.strip("/"))
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(html)
+        stub = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting...</title>'
+                f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{url}">'
+                f'<meta http-equiv="refresh" content="0;url={url}"><script>location.replace("{url}"+location.search+location.hash)</script></head>'
+                f'<body><p>Moved to <a href="{url}">{SITE}{url}</a></p></body></html>')
+        with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
+            f.write(stub)
+        print("wrote", url)
+        return
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", fname)
@@ -21,12 +36,12 @@ home = f"""
 <div class="eyebrow rv">The place to start with UGC</div>
 <h1 class="rv">Get paid for UGC, <span class="serif">around your 9 to 5.</span> {hl("No followers needed.")}</h1>
 <p class="lead rv">Making videos for brands takes time and work. I show you step by step how to do it, and we place you on paid brand deals.</p>
-<div class="btn-row rv"><a class="btn btn-primary" href="{BOOK}">Book your free call</a><a class="btn btn-ghost" href="results.html">See the results</a></div>
+<div class="btn-row rv"><a class="btn btn-primary" href="{BOOK}">Book your free call</a><a class="btn btn-ghost" href="/results/">See the results</a></div>
 <div class="assure rv"><span>Free and no strings attached</span></div>
 </div>
 <div class="hero-art rv" aria-hidden="false">
-<div class="shot shot-a"><img src="img/proof/rachel-5-brands-5k-retainers.webp" alt="Student message about contracts with 5 brands and $5K in monthly retainers in her first week"></div>
-<div class="shot shot-b"><img src="img/proof/mmiret-higgsfield-1-6m.webp" alt="Student message about a campaign video that reached 1.6 million views"></div>
+<div class="shot shot-a"><img src="/img/proof/rachel-5-brands-5k-retainers.webp" alt="Student message about contracts with 5 brands and $5K in monthly retainers in her first week"></div>
+<div class="shot shot-b"><img src="/img/proof/mmiret-higgsfield-1-6m.webp" alt="Student message about a campaign video that reached 1.6 million views"></div>
 <p class="fine" style="position:absolute;left:0;bottom:-6px;max-width:300px">Individual student results. Not typical.</p>
 </div>
 </div></section>
@@ -37,19 +52,12 @@ home = f"""
 <div class="stat"><b>Live</b><span>group calls</span></div>
 <div class="stat"><b>0</b><span>followers required</span></div>
 </div>
-<p class="fine center" style="margin-top:14px">Results differ per person and are not guaranteed. See the <a href="earnings-disclaimer.html">Earnings Disclaimer</a>.</p></div></section>
+</div></section>
 
 <section><div class="wrap">
 <div class="sec-head"><div class="eyebrow">Does this sound familiar?</div><h2>You want more, but you keep <span class="serif">running into the same wall.</span></h2>
 <p class="lead">It is not you. Nobody showed you the door, and you are missing a clear plan and someone who walks you through it.</p></div>
-<ul class="pain-list rv">
-<li>You work 45 to 60 hours a week, and your income stops where someone else's pay plan says it does.</li>
-<li>You get home feeling like there is no time left, and the evenings disappear into scrolling.</li>
-<li>You already tried a course that did not work, so now you doubt whether making money online is real for you.</li>
-<li>Nobody ever showed you the door, while people your age are getting paid to make content.</li>
-<li>You think you need a following first, or a pile of free product, and you are afraid UGC will not work for you either.</li>
-<li>You know you have more in you, and you are scared that in five years your life looks exactly like it does now.</li>
-</ul>
+<div class="bubbles rv"><div class="bubble q"><div class="ico">1</div><p>You work 45 to 60 hours a week, and your income stops where someone else's pay plan says it does.</p></div><div class="bubble q"><div class="ico">2</div><p>You get home feeling like there is no time left, and the evenings disappear into scrolling.</p></div><div class="bubble q"><div class="ico">3</div><p>You already tried a course that did not work, so now you doubt whether making money online is real for you.</p></div><div class="bubble q"><div class="ico">4</div><p>Nobody ever showed you the door, while people your age are getting paid to make content.</p></div><div class="bubble q"><div class="ico">5</div><p>You think you need a following first, or a pile of free product, and you are afraid UGC will not work for you either.</p></div><div class="bubble q"><div class="ico">6</div><p>You know you have more in you, and you are scared that in five years your life looks exactly like it does now.</p></div></div>
 <p class="pain-close rv">Sound like you? That is what UGC Kickstarter is for. We give you a clear plan and help you step by step, so you do not have to do it alone.</p>
 <div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your free call</a></div>
 </div></section>
@@ -63,25 +71,27 @@ home = f"""
 <div class="card pad rv"><h3>Paid deal placement</h3><p>After a call with us, we place you on paid brand deals directly. No cold pitching to land your first one.</p></div>
 <div class="card pad rv"><h3>A portfolio brands take seriously</h3><p>You record demo videos and we help you turn them into a portfolio that is ready before a brand ever sees it.</p></div>
 <div class="card pad rv"><h3>A tight community</h3><p>Live group calls and a private community with people who lift each other up. You are never on your own.</p></div>
-<div class="card pad rv"><h3>A skill that is yours</h3><p>You learn to make ads that sell. Nobody can take that skill away from you.</p></div>
+<div class="card pad rv"><h3>A skill that is yours</h3><p>You learn to make videos for brands that sell. Nobody can take that skill away from you.</p></div>
 </div>
 </div></section>
 
 <section><div class="wrap"><div class="testi rv">
-<a class="thumb" href="{yt_watch("zD27xEkag-E", MAL_T)}" target="_blank" rel="noopener" aria-label="Watch Malachi's story on YouTube"><img src="https://i.ytimg.com/vi/zD27xEkag-E/hqdefault.jpg" alt="Malachi Moak telling his story on Blaze Shetler's YouTube channel" loading="lazy"><span class="play"></span></a>
+<a class="thumb" href="{yt_watch("zD27xEkag-E")}" target="_blank" rel="noopener" aria-label="Watch Malachi's story on YouTube"><img src="https://i.ytimg.com/vi/zD27xEkag-E/hqdefault.jpg" alt="Malachi Moak telling his story on Blaze Shetler's YouTube channel" loading="lazy"><span class="play"></span></a>
 <div><blockquote>&ldquo;I was one of those people that was super skeptical beforehand&hellip; once I gave it a try and I actually sent it, I realized the outcome.&rdquo;</blockquote>
-<p class="by"><b>Malachi Moak</b>Was still in high school when he started. Now a coach in the community.</p>
-<div class="btn-row"><a class="btn btn-ghost" href="{yt_watch("zD27xEkag-E", MAL_T)}" target="_blank" rel="noopener">Watch his whole story</a></div>
+<p class="by"><b>Malachi Moak</b>Made $10K in his first 3 months of UGC, at 18 years old, just after dropping out of college.</p>
+<div class="btn-row"><a class="btn btn-ghost" href="{yt_watch("zD27xEkag-E")}" target="_blank" rel="noopener">Watch his whole story</a></div>
 <p class="fine" style="margin-top:12px">Results differ per person and are not guaranteed.</p></div>
 </div></div></section>
 
 <section class="tint"><div class="wrap">
 <div class="sec-head"><div class="eyebrow">Why people trust us</div><h2>Trust is earned. <span class="serif">We get that.</span></h2></div>
-<div class="trust-grid">
-<div class="rv"><h3>No empty promises</h3><p>We do not promise you a fortune. We promise an honest plan and people who really look along with you.</p></div>
-<div class="rv"><h3>Real results, shown as posted</h3><p>The screenshots and stories on this site come from students, unedited. Not every result is typical.</p></div>
-<div class="rv"><h3>Your success is our success</h3><p>We only win when you win, so everything is about your result.</p></div>
-<div class="rv"><h3>Honest on the call</h3><p>If it does not fit you, we say so. We want what is best for you. It is that simple.</p></div>
+<div class="bubbles">
+<div class="bubble rv"><div class="ico">1</div><h3>Built around your 9 to 5</h3><p>You do not have to quit anything. We plan the work around the hours you actually have after your job.</p></div>
+<div class="bubble rv"><div class="ico">2</div><h3>No followers, no free-product trap</h3><p>You do not need an audience. We aim for paid brand deals, not only free product.</p></div>
+<div class="bubble rv"><div class="ico">3</div><h3>We place you on deals</h3><p>You do not have to cold pitch brands alone. After a call with us, we place you on paid brand deals directly.</p></div>
+<div class="bubble rv"><div class="ico">4</div><h3>Real students, shown as posted</h3><p>The screenshots and stories on this site come from students, unedited. Not every result is typical, and we say so.</p></div>
+<div class="bubble rv"><div class="ico">5</div><h3>Honest on the call</h3><p>If it does not fit you, we tell you. We would rather lose a call than waste your money.</p></div>
+<div class="bubble rv"><div class="ico">6</div><h3>You do not do it alone</h3><p>1:1 coaching, live group calls and a private community, so you always have someone to ask.</p></div>
 </div>
 </div></section>
 
@@ -90,7 +100,7 @@ home = f"""
 <p class="lead">All of them stood exactly where you are now. This is what they wrote.</p></div>
 <div class="quotes">{"".join(review_card(r) for r in REVIEWS[:4])}</div>
 <p class="fine" style="margin-top:14px">Reviews were left by students on Whop. Results differ per person and are not guaranteed.</p>
-<div class="btn-row"><a class="btn btn-ghost" href="results.html">See all results</a></div>
+<div class="btn-row"><a class="btn btn-ghost" href="/results/">See all results</a></div>
 <div class="proof" style="margin-top:34px">{fig("mmiret-1.6m")}{fig("rachel-10k")}{fig("malachi-5800")}</div>
 {disc_box()}
 </div></section>
@@ -98,7 +108,7 @@ home = f"""
 <section class="tint"><div class="wrap">
 <div class="sec-head center"><div class="eyebrow">Questions</div><h2>Got questions? <span class="serif">No problem!</span></h2></div>
 <div class="faq">{faq_html(FAQ, HOME_FAQ)}</div>
-<div class="btn-row" style="justify-content:center"><a class="btn btn-ghost" href="faq.html">Read all questions</a></div>
+<div class="btn-row" style="justify-content:center"><a class="btn btn-ghost" href="/faq/">Read all questions</a></div>
 </div></section>
 
 {cta_band()}
@@ -109,7 +119,7 @@ write("index.html", page("index.html", "UGC Kickstarter | Get paid for UGC aroun
 
 # ====================== PROGRAM ======================
 program = f"""
-<section class="phead"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / The program</div>
+<section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / The program</div>
 <div class="eyebrow">The program</div><h1>From <span class="serif">zero deals</span> to paid campaigns.</h1>
 <p class="lead">Coaching, training, community and deal placement in one program, built for people who work full time.</p>
 <div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your free call</a></div></div></section>
@@ -117,7 +127,7 @@ program = f"""
 <section style="padding-top:30px"><div class="wrap">
 <div class="sec-head"><h2>What is <span class="serif">inside.</span></h2></div>
 <div class="grid g3">
-<div class="card pad rv"><h3>Training</h3><p>How brands think, how to make ads that sell, and how to turn one-off jobs into recurring work.</p></div>
+<div class="card pad rv"><h3>Training</h3><p>How brands think, how to make videos for brands that sell, and how to turn one-off jobs into recurring work.</p></div>
 <div class="card pad rv"><h3>Demo videos and portfolio</h3><p>You build your portfolio from scratch, and we review your work so it is ready before a brand sees it.</p></div>
 <div class="card pad rv"><h3>Paid deal placement</h3><p>After a call with us, we place you on paid brand deals directly. Brands make the final call on who they work with.</p></div>
 <div class="card pad rv"><h3>1:1 coaching</h3><p>Personal feedback on your work and your plan. How much 1:1 support you get depends on your option, and we explain it on the call.</p></div>
@@ -130,7 +140,7 @@ program = f"""
 <section class="tint"><div class="wrap">
 <div class="split" style="align-items:start">
 <div><div class="eyebrow">The model</div><h2>Recurring brands, <span class="serif">not random one-offs.</span></h2>
-<p style="margin-top:18px">The goal is not to chase single $300 videos. It is to become valuable to brands by making ads that sell, so they keep working with you. Depending on the brand and agreement, that can mean monthly retainers plus performance bonuses.</p>
+<p style="margin-top:18px">The goal is not to chase single $300 videos. It is to become valuable to brands by making videos for brands that sell, so they keep working with you. Depending on the brand and agreement, that can mean monthly retainers plus performance bonuses.</p>
 <p>Free product can come on top of pay, but it is not the goal.</p></div>
 <div class="card pad rv"><h3>Why placement matters</h3><p>Most programs show you how to find and pitch brands yourself, and that is where many beginners stall. Here, we build your portfolio and then put you on deals directly.</p></div>
 </div></div></section>
@@ -152,16 +162,16 @@ write("program.html", page("program.html", "The Program | UGC Kickstarter",
 
 # ====================== BLAZE ======================
 blaze = f"""
-<section class="phead"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Blaze Shetler</div>
+<section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Blaze Shetler</div>
 <div class="eyebrow">Blaze Shetler</div><h1>Why <span class="serif">I do this.</span></h1>
 <p class="lead">I was in a 9 to 5 too, and I felt stuck. I learned UGC next to my job, quit, and now I help other people do the same. I do not have a magic strategy. I just worked hard at one thing.</p></div></section>
 
 <section style="padding-top:30px"><div class="wrap"><div class="split">
-<div class="photos rv"><img class="p1" src="img/blaze/blaze-before.webp" alt="Blaze at his blue collar job, before UGC"><img class="p2" src="img/blaze/blaze-now.webp" alt="Blaze today, standing next to his car"></div>
+<div class="photos rv"><img class="p1" src="/img/blaze/blaze-before.webp" alt="Blaze at his blue collar job, before UGC"><img class="p2" src="/img/blaze/blaze-now.webp" alt="Blaze today, standing next to his car"></div>
 <div>
 <h2>My background: <span class="serif">paid by the hour.</span></h2>
 <p style="margin-top:18px">Before UGC I worked a blue collar job at $16 an hour, later $18 before taxes. 40 to 60 hours a week. Some days I was at the shop at 5 AM and home around 8 PM. I did not hate hard work. I hated that my time had a ceiling.</p>
-<p>I had no big following. I was not an influencer. I found out how creators make ads for brands, and after long shifts I spent another 1 to 2 hours recording videos and making ads. I did not quit first. I built the skill while I still had my job.</p>
+<p>I was also running an e-commerce store at the time, my own supplement brand, and it failed. I had no big following. I was not an influencer. I found out how creators make videos for brands, and after long shifts I spent another 1 to 2 hours recording videos for brands. I did not quit first. I built the skill while I still had my job.</p>
 </div></div></div></section>
 
 <section class="tint"><div class="wrap">
@@ -170,15 +180,15 @@ blaze = f"""
 <p style="margin-top:18px">Summer 2025. I was sleeping on the floor of a friend's living room just south of Nashville, making less than $4,000 a month, with no money to begin with. I had no time for the gym, my family or my friends, and when people invited me somewhere I could not go, because I worked all day, every day.</p>
 <p>One day I snapped at a coworker. That is not who I am. The job and the hours had pushed me past my limit. That night I did not only tell myself. I told everyone that I would not be there by the end of the year.</p></div>
 <div class="card pad rv"><h3>What scared me, and what I needed to hear</h3>
-<p>I was afraid nothing would work and I would be stuck there for years. I first tried a window replacement company with friends. It did not work. UGC was already paying me, and it became clear that was what would work long term.</p>
+<p>I was afraid nothing would work and I would be stuck there for years. I had already tried my own e-commerce store, a supplement brand, and it failed. UGC was the thing that worked, and it became clear that was what would last.</p>
 <p style="margin-top:14px">What I needed to hear came from Owen, a content coach I reached out to after I saw he did UGC: <b style="color:var(--ink)">the worst case is that you stay exactly where you already are. The situation cannot get worse.</b></p></div>
 </div></div></section>
 
 <section><div class="wrap">
 <div class="sec-head"><div class="eyebrow">How it went</div><h2>My path, <span class="serif">in order.</span></h2></div>
 <div class="timeline">
-<div class="tl rv"><b>I learned the skill after work</b><p>I invested in a mentor to shorten the learning curve: what mattered, how to approach brands, how to make better ads and how to avoid wasted months. It was not a magic shortcut. I still did the work.</p></div>
-<div class="tl rv"><b>First month: about $4,800</b><p>A few free products and a few paid deals. That first month was more than I made at my 9 to 5. The months after were around $5K to $7K, comfortable but not all in.</p></div>
+<div class="tl rv"><b>I learned the skill after work</b><p>I invested in a mentor to shorten the learning curve: what mattered, how to approach brands, how to make better videos for brands and how to avoid wasted months. It was not a magic shortcut. I still did the work.</p></div>
+<div class="tl rv"><b>First month: $4,800, in 1 to 2 hours a day</b><p>My supplement brand had failed, so I only put 1 to 2 hours a day into UGC. A few free products and a few paid deals. That first month was more than I made at my 9 to 5. The months after were around $5K to $7K, comfortable but not all in.</p></div>
 <div class="tl rv"><b>I went all in</b><p>I decided to treat UGC as a real business. My results changed a lot when my commitment changed. I reached $10K+ months, and later $15K+ months. Not everyone who does UGC gets these numbers.</p></div>
 <div class="tl rv"><b>I quit in September 2025</b><p>The real win was not just the money. It was owning my time.</p></div>
 <div class="tl rv"><b>Travel and freedom</b><p>I traveled the U.S. with my siblings, sold my truck, moved my things to my parents' house and left the country. I spent three months in Bali, where my first $10K UGC month happened, surrounded by ambitious people who made me think bigger.</p></div>
@@ -189,24 +199,19 @@ blaze = f"""
 
 <section class="tint"><div class="wrap">
 <div class="split" style="align-items:start">
-<div><div class="eyebrow">What I want to give you</div><h2>Make ads that sell. <span class="serif">Keep the brands.</span></h2>
-<p style="margin-top:18px">UGC is not about being famous, and it is not just free products. You become valuable to brands by making ads that sell their product, from tech and AI brands to apps and consumer products you already love.</p>
+<div><div class="eyebrow">What I want to give you</div><h2>Make videos that sell. <span class="serif">Keep the brands.</span></h2>
+<p style="margin-top:18px">UGC is not about being famous, and it is not just free products. You become valuable to brands by making videos for brands that sell their product, from tech and AI brands to apps and consumer products you already love.</p>
 <p>The goal is recurring relationships. Depending on the brand and agreement, that can be monthly retainers plus performance bonuses instead of random one-off videos. I built systems for finding brands, approaching them, making better UGC and turning one-offs into recurring work. You get the roadmap, the systems and the connections. You still do the execution.</p></div>
-<div class="card pad rv"><h3>The biggest lesson</h3><p>You do not need everything figured out before you start. I started with no audience, no marketing experience and no personal brand. I learned a skill, made ads, got paid, reinvested, improved, went all in and built from there.</p><p style="margin-top:14px"><b style="color:var(--ink)">Your current job does not have to be your final destination.</b></p></div>
+<div class="card pad rv"><h3>The biggest lesson</h3><p>You do not need everything figured out before you start. I started with no audience, no marketing experience and no personal brand. I learned a skill, made videos for brands, got paid, reinvested, improved, went all in and built from there.</p><p style="margin-top:14px"><b style="color:var(--ink)">Your current job does not have to be your final destination.</b></p></div>
 </div></div></section>
 
-<section><div class="wrap">
-<div class="split">
-<div class="rv"><img src="img/proof/malachi-joins-as-coach.webp" alt="Blaze announcing that Malachi Moak joined as another coach for the community" style="border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)" loading="lazy"></div>
-<div><div class="eyebrow">Student turned coach</div><h2>Malachi started as <span class="serif">my student.</span></h2>
-<p style="margin-top:16px">Malachi Moak joined the program as a student, and I brought him on as one of the coaches in the community. You can hear his story in his own words on the <a href="results.html">Results page</a>.</p></div>
-</div></div></section>
+
 
 <section><div class="wrap">
 <div class="sec-head"><div class="eyebrow">On YouTube</div><h2>Watch and <span class="serif">decide for yourself.</span></h2></div>
 <div class="grid g2">
 {video("DBMF3HsDUlw", "From Homeless to $20K/m in 6 months at 19", "From homeless to $20K/m.", "A story from my channel.")}
-{video("1Ux8_VLV8ak", "Live UGC coaching call", "Live coaching call.", "How to land a deal with no experience.")}
+{video("-4M7vMQEeps", "What is UGC and how to start", "What is UGC.", "How UGC works and how to start.")}
 </div>
 <div class="btn-row"><a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">My YouTube channel</a><a class="btn btn-ghost" href="{IG}" target="_blank" rel="noopener">Follow me on Instagram</a></div>
 </div></section>
@@ -218,7 +223,7 @@ write("blaze.html", page("blaze.html", "Blaze Shetler | UGC Kickstarter",
 
 # ====================== RESULTS ======================
 results = f"""
-<section class="phead"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Results</div>
+<section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Results</div>
 <div class="eyebrow">Results</div><h1>People like you, <span class="serif">who just started.</span></h1>
 <p class="lead">Everything on this page was posted by students in our community or left as a review. We show it as it was posted. Results differ per person and are not guaranteed.</p>
 {disc_box()}</div></section>
@@ -226,7 +231,7 @@ results = f"""
 <section style="padding-top:30px"><div class="wrap">
 <div class="sec-head"><div class="eyebrow">Video stories</div><h2>Hear it from <span class="serif">the students.</span></h2></div>
 <div class="grid g2">
-{video("zD27xEkag-E", "Malachi's story", "Malachi.", "Still in high school when he started. Now a coach in the community.")}
+{video("zD27xEkag-E", "Malachi's story", "Malachi.", "Made $10K in his first 3 months of UGC, at 18 years old, just after dropping out of college.")}
 {video("owUOu4vg7zc", "Malik's story", "Malik.", "From a warehouse job to around $8K a month with UGC.")}
 </div>
 <div class="btn-row"><a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">More on Blaze's YouTube channel</a></div>
@@ -259,7 +264,7 @@ write("results.html", page("results.html", "Results and Student Stories | UGC Ki
 
 # ====================== HOW IT WORKS ======================
 how = f"""
-<section class="phead"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / How it works</div>
+<section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / How it works</div>
 <div class="eyebrow">This is how it works</div><h1>From your first call to <span class="serif">your first paid deal.</span></h1>
 <p class="lead">A simple path, built around the hours you actually have.</p></div></section>
 
@@ -270,7 +275,7 @@ how = f"""
 <div class="tl rv"><b>Step 3. Train and build</b><p>You work through the training at your own pace and record demo videos for your portfolio. We review your work and help you improve it.</p></div>
 <div class="tl rv"><b>Step 4. We place you on paid brand deals</b><p>After a call with us, we place you on paid brand deals directly. No cold pitching to land your first campaign.</p></div>
 </div>
-<p class="fine" style="margin-top:10px">Placement is not guaranteed. Brands decide who they work with, and your results depend on your effort and circumstances. See the <a href="earnings-disclaimer.html">Earnings Disclaimer</a>.</p>
+<p class="fine" style="margin-top:10px">Placement is not guaranteed. Brands decide who they work with, and your results depend on your effort and circumstances. See the <a href="/earnings-disclaimer/">Earnings Disclaimer</a>.</p>
 </div></section>
 
 <section class="tint"><div class="wrap"><div class="grid g2">
@@ -285,7 +290,7 @@ write("how-it-works.html", page("how-it-works.html", "How It Works | UGC Kicksta
 
 # ====================== FAQ ======================
 faq = f"""
-<section class="phead"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / FAQ</div>
+<section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / FAQ</div>
 <div class="eyebrow">FAQ</div><h1>Got questions? <span class="serif">No problem!</span></h1>
 <p class="lead">Here are the questions people ask us most. Do not see yours? Ask it on the free call.</p></div></section>
 <section style="padding-top:20px"><div class="wrap"><div class="faq">{faq_html(FAQ)}</div>{disc_box()}</div></section>
@@ -296,7 +301,7 @@ write("faq.html", page("faq.html", "FAQ | UGC Kickstarter",
 
 # ====================== CONTACT ======================
 contact = f'''
-<section class="phead"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Contact</div>
+<section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Contact</div>
 <div class="eyebrow">Contact</div><h1>Let's <span class="serif">talk.</span></h1>
 <p class="lead">The fastest way to get an answer is to book a free call. For anything else, reach us below.</p></div></section>
 <section style="padding-top:30px"><div class="wrap"><div class="contact-grid">
@@ -318,7 +323,7 @@ legal.build(write)
 
 write("404.html", page("404.html", "Page not found | UGC Kickstarter", "Page not found.",
  f'<script>(function(){{var p=location.pathname;if(/^\\/(start|overview|book-a-call|dashboard)(\\/|$)/.test(p)){{location.replace("{APP}"+p+location.search+location.hash)}}}})();</script>'+
- f'<section class="hero"><div class="wrap center"><div class="eyebrow">404</div><h1>This page <span class="serif">does not exist.</span></h1><p class="lead">The link may be old or mistyped.</p><div class="btn-row"><a class="btn btn-primary" href="index.html">Back to home</a><a class="btn btn-ghost" href="{BOOK}">Book your free call</a></div></div></section>'))
+ f'<section class="hero"><div class="wrap center"><div class="eyebrow">404</div><h1>This page <span class="serif">does not exist.</span></h1><p class="lead">The link may be old or mistyped.</p><div class="btn-row"><a class="btn btn-primary" href="/">Back to home</a><a class="btn btn-ghost" href="{BOOK}">Book your free call</a></div></div></section>'))
 
 # ---- old funnel links keep working: redirect to the funnel app, keeping ?utm=... and #hash ----
 def redirect_page(path):
@@ -335,8 +340,7 @@ for d in ["start", "overview", "book-a-call", "dashboard"]:
     print("wrote", d + "/index.html")
 
 # robots + sitemap + CNAME
-pages = ["", "program.html", "blaze.html", "results.html", "how-it-works.html", "faq.html", "contact.html",
-         "terms.html", "privacy.html", "cookies.html", "earnings-disclaimer.html", "meta-disclaimer.html"]
+pages = [URLMAP[k].lstrip("/") for k in URLMAP]
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"<url><loc>{SITE}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")

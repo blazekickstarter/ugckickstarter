@@ -10,19 +10,19 @@ UPDATED = ph("DATE")
 def wrap(title, intro, inner):
     bar = ('<div class="draftbar"><b>Draft for review.</b> Yellow items are placeholders. Fill them in and have a lawyer review this page before launch. '
            'Remove this bar by setting SHOW_DRAFT_BAR = False in tools/common.py.</div>') if SHOW_DRAFT_BAR else ""
-    return f'''<section class="phead"><div class="wrap narrow"><div class="crumbs"><a href="index.html">Home</a> / {title}</div><h1>{title}</h1></div></section>
+    return f'''<section class="phead"><div class="wrap narrow"><div class="crumbs"><a href="/">Home</a> / {title}</div><h1>{title}</h1></div></section>
 <section class="legal"><div class="wrap narrow"><div class="doc">{bar}<p class="meta">Last updated: {UPDATED}</p><p>{intro}</p>{inner}</div></div></section>'''
 
 TERMS = f'''
 <h2>1. Who we are</h2>
 <p>This website and the UGC Kickstarter program (together, the "Services") are operated by {CO} ("UGC Kickstarter", "we", "us", "our"), {ADDR}. You can contact us at {EMAIL}.</p>
 <h2>2. Accepting these terms</h2>
-<p>By visiting this website, booking a call, or buying or joining any UGC Kickstarter product, you agree to these Terms of Service and to our <a href="privacy.html">Privacy Policy</a>, <a href="cookies.html">Cookie Policy</a>, <a href="earnings-disclaimer.html">Earnings Disclaimer</a> and <a href="meta-disclaimer.html">Meta Disclaimer</a>. If you do not agree, please do not use the Services.</p>
+<p>By visiting this website, booking a call, or buying or joining any UGC Kickstarter product, you agree to these Terms of Service and to our <a href="/privacy/">Privacy Policy</a>, <a href="/cookies/">Cookie Policy</a>, <a href="/earnings-disclaimer/">Earnings Disclaimer</a> and <a href="/meta-disclaimer/">Meta Disclaimer</a>. If you do not agree, please do not use the Services.</p>
 <h2>3. What we provide</h2>
 <p>UGC Kickstarter provides education, coaching, mentorship, community access and introductions to brand opportunities related to user-generated content (UGC). Depending on the option you choose, this may include training videos, a course, portfolio feedback, one-on-one calls, live group calls, access to a private community, and help being placed on brand campaigns. What is included in your option is described to you before you pay.</p>
 <p>The Services are educational and informational. They are not legal, tax, accounting, financial or investment advice.</p>
 <h2>4. No guarantee of results</h2>
-<p>We do not promise or guarantee any income, number of deals, number of views, or any other result. Results shown on this website are individual, are not typical and are not a promise of what you will achieve. Your results depend on your effort, consistency, skills, experience, the brands and market conditions, and many other factors outside our control. Please read our <a href="earnings-disclaimer.html">Earnings Disclaimer</a>.</p>
+<p>We do not promise or guarantee any income, number of deals, number of views, or any other result. Results shown on this website are individual, are not typical and are not a promise of what you will achieve. Your results depend on your effort, consistency, skills, experience, the brands and market conditions, and many other factors outside our control. Please read our <a href="/earnings-disclaimer/">Earnings Disclaimer</a>.</p>
 <h2>5. Deal placement</h2>
 <p>When we place or introduce you to a brand or campaign, we do so as a service to help you get started. We do not guarantee that you will be placed, that any brand will work with you, or that any deal will continue, renew or pay a specific amount. Brands and campaign managers make their own decisions and set their own terms.</p>
 <p>Any agreement about your work, rates and payment is between you and the brand or platform. We are not your employer, agent or representative, we are not a party to those agreements, and we are not responsible for a brand's or platform's actions or for late or missed payments.</p>
@@ -71,7 +71,7 @@ PRIVACY = f'''
 <h3>Information collected automatically</h3>
 <ul><li>Technical data such as IP address, browser type, device, pages visited and referring website.</li>
 <li>If you accept marketing cookies, data collected by advertising tools such as the Meta Pixel (for example page views and actions on our website) so we can measure and improve our ads.</li></ul>
-<p>See our <a href="cookies.html">Cookie Policy</a> for details.</p>
+<p>See our <a href="/cookies/">Cookie Policy</a> for details.</p>
 <h2>3. Why we use your data and our legal basis</h2>
 <table><tr><th>Purpose</th><th>Legal basis (EU / UK GDPR)</th></tr>
 <tr><td>Respond to you, book and run calls, and provide the program</td><td>Performing a contract or steps you ask for before one</td></tr>
@@ -118,7 +118,7 @@ COOKIES = f'''
 <h2>Managing cookies in your browser</h2>
 <p>You can also block or delete cookies in your browser settings. If you block necessary cookies, some parts of the site may not work.</p>
 <h2>Contact</h2>
-<p>Questions about cookies? Contact {CO} at {EMAIL}. See also our <a href="privacy.html">Privacy Policy</a>.</p>
+<p>Questions about cookies? Contact {CO} at {EMAIL}. See also our <a href="/privacy/">Privacy Policy</a>.</p>
 '''
 
 EARNINGS = f'''
@@ -135,7 +135,7 @@ EARNINGS = f'''
 </ul>
 <h2>Testimonials</h2>
 <p>Testimonials come from real students and are shared with their permission or from public community posts. They reflect each person's own experience, and no testimonial is a guarantee that you will get the same outcome. Students may have received free products, discounts or other benefits as part of a campaign. {ph("Confirm whether any featured students received incentives for their testimonials, and disclose it here if so")}</p>
-<p>Please also read our <a href="terms.html">Terms of Service</a>.</p>
+<p>Please also read our <a href="/terms/">Terms of Service</a>.</p>
 '''
 
 META = f'''
@@ -144,10 +144,10 @@ META = f'''
 <p>UGC Kickstarter may advertise on, and share content through, platforms owned by Meta Platforms, Inc., including Facebook and Instagram. Our use of those platforms does not mean they endorse, sponsor or are affiliated with us, our products or our results.</p>
 <p>Facebook, Instagram and related names and logos are trademarks of Meta Platforms, Inc. All other trademarks belong to their respective owners. Meta's names are used only to identify the platforms, and no endorsement is implied.</p>
 <h2>Ads and tracking</h2>
-<p>If you give us permission through our cookie settings, we may use the Meta Pixel to measure the results of our ads and to show you more relevant ads. You can change your choice at any time using the cookie settings link in the footer. See our <a href="cookies.html">Cookie Policy</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+<p>If you give us permission through our cookie settings, we may use the Meta Pixel to measure the results of our ads and to show you more relevant ads. You can change your choice at any time using the cookie settings link in the footer. See our <a href="/cookies/">Cookie Policy</a> and <a href="/privacy/">Privacy Policy</a>.</p>
 <h2>Platform rules</h2>
 <p>If you create or post content for brands, you are responsible for following each platform's rules and the law, including advertising disclosure rules for paid partnerships.</p>
-<p>Please also read our <a href="earnings-disclaimer.html">Earnings Disclaimer</a>.</p>
+<p>Please also read our <a href="/earnings-disclaimer/">Earnings Disclaimer</a>.</p>
 '''
 
 def build(write):

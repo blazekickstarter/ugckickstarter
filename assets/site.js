@@ -16,6 +16,42 @@
     rv.forEach(function(el){io.observe(el)});
   } else {rv.forEach(function(el){el.classList.add('in')});}
 
+  // ---------- hand-drawn circle: always a full, closed oval ----------
+  function drawOvals(){
+    document.querySelectorAll('.hl').forEach(function(h){
+      var old=h.querySelector('svg'); if(old) old.remove();
+      var w=h.offsetWidth,hh=h.offsetHeight; if(!w||!hh) return;
+      var padX=12,padY=8,W=w+padX*2,H=hh+padY*2,ns='http://www.w3.org/2000/svg';
+      var svg=document.createElementNS(ns,'svg'); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+      svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('aria-hidden','true');
+      svg.style.left=(-padX)+'px'; svg.style.top=(-padY)+'px';
+      var cx=W/2,cy=H/2,rx=W/2-4,ry=H/2-4;
+      var p=document.createElementNS(ns,'path');
+      p.setAttribute('d','M '+(cx-rx*0.15)+' '+(cy-ry)+' A '+rx+' '+ry+' 0 1 0 '+(cx-rx*0.15)+' '+(cy+ry)+' A '+rx+' '+ry+' 0 1 0 '+(cx-rx*0.15+0.01)+' '+(cy-ry));
+      svg.appendChild(p); h.appendChild(svg);
+      var L=p.getTotalLength()+2;
+      if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
+      p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
+      p.getBoundingClientRect();
+      p.style.transition='stroke-dashoffset 1.2s ease .3s'; p.style.strokeDashoffset=0;
+    });
+  }
+  var ovalT; window.addEventListener('resize',function(){clearTimeout(ovalT);ovalT=setTimeout(function(){drawOvals();},250);});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(drawOvals);} else {window.addEventListener('load',drawOvals);}
+  drawOvals();
+
+  // ---------- screenshot lightbox ----------
+  var lb=document.createElement('div'); lb.className='lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-label','Screenshot');
+  lb.innerHTML='<button type="button" aria-label="Close">&times;</button><img alt=""><p></p>'; document.body.appendChild(lb);
+  function closeLb(){lb.classList.remove('show');}
+  lb.addEventListener('click',closeLb); document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+  document.querySelectorAll('.proof figure').forEach(function(f){
+    var box=f.querySelector('.img'); if(!box) return; box.setAttribute('tabindex','0'); box.setAttribute('role','button'); box.setAttribute('aria-label','Enlarge screenshot');
+    function open(){var im=box.querySelector('img'); lb.querySelector('img').src=im.src; lb.querySelector('img').alt=im.alt;
+      var c=f.querySelector('figcaption'); lb.querySelector('p').textContent=c?c.textContent.replace(/^(.*?)([A-Z])/,'$1 · $2'):''; lb.classList.add('show');}
+    box.addEventListener('click',open); box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  });
+
   // ---------- click-to-load YouTube (no third-party request before click) ----------
   document.querySelectorAll('.vid[data-yt]').forEach(function(box){
     var b=box.querySelector('button'); if(!b) return;
@@ -53,7 +89,7 @@
     banner.className='cb'; banner.setAttribute('role','dialog'); banner.setAttribute('aria-label','Cookie settings');
     banner.innerHTML=
       '<h4>Your privacy, your call</h4>'+
-      '<p>We use necessary cookies to run this site. With your OK we also use statistics and marketing cookies to see what works and to show relevant ads. You can change this any time. <a href="cookies.html">Cookie Policy</a></p>'+
+      '<p>We use necessary cookies to run this site. With your OK we also use statistics and marketing cookies to see what works and to show relevant ads. You can change this any time. <a href="/cookies/">Cookie Policy</a></p>'+
       '<div class="manage">'+
         '<label><div><b>Necessary</b><span>Keeps the site working and remembers this choice. Always on.</span></div><input type="checkbox" checked disabled></label>'+
         '<label><div><b>Statistics</b><span>Anonymous visit data so we can improve the site.</span></div><input type="checkbox" id="cb-st"></label>'+
