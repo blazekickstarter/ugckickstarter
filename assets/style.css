@@ -271,3 +271,26 @@ section{padding:84px 0}
 html,body{overflow-x:clip}
 .legal table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:760px){.hl svg{left:-3%;width:106%}.legal th,.legal td{min-width:130px}}
+
+/* logo image + simple list + testimonial (v2) */
+.logo-img{height:40px;width:auto;display:block}
+.ftr .logo-img{height:44px}
+.pain-list{list-style:none;max-width:760px}
+.pain-list li{position:relative;padding:14px 0 14px 34px;border-bottom:1px solid var(--line);font-size:18px;color:var(--ink)}
+.pain-list li::before{content:"";position:absolute;left:0;top:21px;width:14px;height:14px;border-radius:50%;background:var(--or)}
+.pain-close{max-width:760px;margin-top:26px;font-size:18px}
+.testi{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.testi .thumb{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.testi .thumb img{display:block;width:100%;height:auto}
+.testi .thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.testi blockquote{font-size:clamp(21px,2.4vw,28px);line-height:1.35;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.testi .by{margin-top:18px;color:var(--muted);font-size:15.5px}
+.testi .by b{color:var(--ink);display:block;font-size:17px}
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 44px}
+.trust-grid h3{font-size:19px;margin-bottom:6px}
+.simple-list{list-style:none}
+.simple-list li{padding:10px 0 10px 28px;position:relative}
+.simple-list li::before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:800}
+@media(max-width:900px){.testi,.trust-grid{grid-template-columns:1fr;gap:26px}}
+.testi .thumb .play{width:64px;height:64px;border-radius:50%;background:var(--or);box-shadow:0 10px 26px -6px rgba(232,130,30,.8)}
+.testi .thumb .play::after{content:"";position:absolute;left:25px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}

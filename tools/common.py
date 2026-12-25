@@ -6,6 +6,9 @@ BOOK = "https://ugckickstarter.com/book-a-call"      # Maxed booking form (root 
 VSL = "https://use.ugckickstarter.com/start"         # free training video page
 IG = "https://www.instagram.com/blaze_shetler/"
 YT = "https://www.youtube.com/@blaze_shetler"
+LOGO = "https://use.ugckickstarter.com/start/logo.webp"   # same logo as use.ugckickstarter.com/overview
+def yt_watch(yid, t=None):
+    return f"https://www.youtube.com/watch?v={yid}" + (f"&t={t}s" if t else "")
 
 # Set to False once the yellow placeholders in the legal pages are filled in and a lawyer has reviewed them.
 SHOW_DRAFT_BAR = True
@@ -25,13 +28,14 @@ OVAL = ('<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"
 def hl(t):
     return f'<span class="hl">{t}{OVAL}</span>'
 
-NAV = [("index.html", "Home"), ("program.html", "The program"), ("blaze.html", "Meet Blaze"),
+NAV = [("index.html", "Home"), ("program.html", "The program"), ("blaze.html", "Blaze Shetler"),
        ("results.html", "Results"), ("how-it-works.html", "How it works"), ("faq.html", "FAQ"), ("contact.html", "Contact")]
 
 def header(cur):
-    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{t}</a>' for h, t in NAV)
+    cur_attr = ' aria-current="page"'
+    links = "".join(f'<a href="{h}"{cur_attr if h == cur else ""}>{t}</a>' for h, t in NAV)
     return f'''<header class="hdr"><div class="wrap">
-<a class="logo" href="index.html" aria-label="UGC Kickstarter home"><span class="mark">UGC</span><span>Kickstarter<small>by Blaze Shetler</small></span></a>
+<a class="logo" href="index.html" aria-label="UGC Kickstarter home"><img class="logo-img" src="{LOGO}" alt="UGC Kickstarter" width="140" height="48"></a>
 <nav class="nav" id="nav" aria-label="Main">{links}<a class="btn btn-primary btn-sm" href="{BOOK}">Book your free call</a></nav>
 <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </div></header>'''
@@ -40,9 +44,9 @@ def footer():
     org = f'UGC Kickstarter is operated by {ph("COMPANY LEGAL NAME")}, {ph("COMPANY ADDRESS")}.'
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
-<div><a class="logo" href="index.html"><span class="mark">UGC</span><span>Kickstarter<small>by Blaze Shetler</small></span></a>
+<div><a class="logo" href="index.html" aria-label="UGC Kickstarter home"><img class="logo-img" src="{LOGO}" alt="UGC Kickstarter" width="140" height="48"></a>
 <p class="about">Coaching, training and deal placement for people with full-time jobs who want to get paid for UGC. No followers needed.</p></div>
-<div><h4>Explore</h4><ul><li><a href="program.html">The program</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="results.html">Results</a></li><li><a href="blaze.html">Meet Blaze</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="program.html">The program</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="results.html">Results</a></li><li><a href="blaze.html">Blaze Shetler</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
 <div><h4>Follow the journey</h4><ul><li><a href="{YT}" rel="noopener" target="_blank">YouTube</a></li><li><a href="{IG}" rel="noopener" target="_blank">Instagram</a></li><li><a href="{VSL}">Free training</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 <div><h4>Legal</h4><ul><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="earnings-disclaimer.html">Earnings Disclaimer</a></li><li><a href="meta-disclaimer.html">Meta Disclaimer</a></li><li><button class="cookie-link" data-cookie-settings>Cookie settings</button></li></ul></div>
 </div>
@@ -79,18 +83,18 @@ def page(fname, title, desc, body, cur=None, extra_head=""):
 </body></html>'''
 
 def cta_band(title=None, text=None):
-    title = title or f'Ready to find out if this is <span class="serif">a fit for you?</span>'
-    text = text or "Book a free call. We talk about your situation, your goals and your schedule, and we tell you honestly whether UGC Kickstarter makes sense for you."
-    return f'''<section><div class="wrap"><div class="cta rv"><h2>{title}</h2><p>{text}</p>
-<div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{BOOK}">Book your free call</a><a class="btn btn-ghost" href="{VSL}" style="background:transparent;color:#fff;border-color:#59544c">Watch the free training</a></div>
-<div class="assure"><span>Free call</span><span>No pressure</span><span>Honest answer on fit</span></div></div></div></section>'''
+    title = title or 'Curious if this <span class="serif">fits you?</span>'
+    text = text or "Book your free call and we will look at your situation together. We will see you there!"
+    return f'''<section><div class="wrap"><div class="cta rv"><div class="eyebrow" style="color:var(--or-l)">Your next step</div><h2>{title}</h2><p>{text}</p>
+<div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{BOOK}">Book your free call</a></div>
+<div class="assure"><span>Free and no strings attached</span><span>Honest advice, even if it is not a fit</span><span>A concrete plan for you</span></div></div></div></section>'''
 
 def disc_box(extra=""):
     return f'<div class="disc rv"><b>Results are individual.</b> {EARNINGS_DISCLAIMER} {extra}</div>'
 
 def video(yid, title, cap, sub):
     return f'''<div class="rv"><div class="vid" data-yt="{yid}" data-title="{title}"><button type="button" aria-label="Play video: {title}"><span class="play"></span><b>{title}</b><small>Loads from YouTube when you press play</small></button></div>
-<p class="vcap"><b>{cap}</b> {sub}</p></div>'''
+<p class="vcap"><b>{cap}</b> {sub} <a href="{yt_watch(yid)}" target="_blank" rel="noopener">Watch on YouTube</a></p></div>'''
 
 # ---------- proof screenshots ----------
 # key: (file, name, caption, tall)
@@ -137,10 +141,10 @@ def review_card(r):
 # ---------- FAQ ----------
 FAQ = [
  ("Getting started", [
-  ("Is this legit, or is it a scam?", "<p>It is a fair question and you should ask it. We would rather you check than trust us blindly. You can see real students, real screenshots and full video interviews on the <a href=\"results.html\">Results page</a>, and you can talk to us on a free call before you decide anything. We also tell you plainly that no result is guaranteed.</p>"),
+  ("Is this legit, or is it a scam?", "<p>Good question, and you should ask it. We would rather you check than trust us blindly. You can see real students, real screenshots and full video interviews on the <a href=\"results.html\">Results page</a>, and you can talk to us on a free call before you decide anything. We also tell you plainly that no result is guaranteed.</p>"),
   ("Do I need followers or an audience?", "<p>No. Brands pay UGC creators for the videos they make, not for the size of their following. You will not be building a personal brand or posting for an audience in this program.</p>"),
   ("Do I need experience, or to be confident on camera?", "<p>No experience needed. Confidence on camera comes from reps. The training walks you through it step by step, and you build your portfolio with demo videos before a brand ever sees your work.</p>"),
-  ("I work a full-time job. Will this fit around it?", "<p>That is who this is built for. Blaze started UGC while he still had his job, spending 1 to 2 hours after his shifts recording videos and making ads. We map the work around your schedule, not the other way around.</p>"),
+  ("I work a full-time job. Will this fit around it?", "<p>That is who this is built for. I started UGC while I still had my job, spending 1 to 2 hours after my shifts recording videos and making ads. We map the work around your schedule, not the other way around.</p>"),
   ("Can I do this from outside the US?", "<p>It depends on the country and on the campaigns available. We check this with you on the call, so you do not pay for something that will not work where you live.</p>"),
  ]),
  ("Results and money", [
@@ -153,7 +157,7 @@ FAQ = [
  ]),
  ("Is UGC right for you?", [
   ("Is UGC saturated?", "<p>Brands keep needing video ads and keep testing new creators. What stands out is not being one more creator, it is being someone who can make ads that sell a product. That is what we teach you to do.</p>"),
-  ("Can't I just learn this for free?", "<p>You can learn a lot for free, and Blaze shares plenty on <a href=\"" + YT + "\" target=\"_blank\" rel=\"noopener\">YouTube</a>. What free videos cannot do is place you on a paid deal, review your work, or keep you accountable. That is what the program adds.</p>"),
+  ("Can't I just learn this for free?", "<p>You can learn a lot for free, and I share plenty on <a href=\"" + YT + "\" target=\"_blank\" rel=\"noopener\">YouTube</a>. What free videos cannot do is place you on a paid deal, review your work, or keep you accountable. That is what the program adds.</p>"),
   ("Who is this not for?", "<p>It is probably not for you if you want a guaranteed income, do not want to make videos, cannot commit a few focused hours each week, or could only afford it by putting yourself in financial hardship. If that is the case, we will say so on the call.</p>"),
   ("What happens on the free call?", "<p>It is a conversation about your situation, your goals and your schedule. If it looks like a fit, we explain how the program works and what support you would get. If it is not a fit, we tell you that too. There is no pressure to decide on the spot.</p>"),
  ]),
