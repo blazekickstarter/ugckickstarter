@@ -36,16 +36,15 @@
       p.style.transition='stroke-dashoffset 1.2s ease .3s'; p.style.strokeDashoffset=0;
     });
   }
-  var ovalT; window.addEventListener('resize',function(){clearTimeout(ovalT);ovalT=setTimeout(function(){drawOvals();},250);});
-  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(drawOvals);} else {window.addEventListener('load',drawOvals);}
-  drawOvals();
+  
+  
 
   // ---------- screenshot lightbox ----------
   var lb=document.createElement('div'); lb.className='lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-label','Screenshot');
   lb.innerHTML='<button type="button" aria-label="Close">&times;</button><img alt=""><p></p>'; document.body.appendChild(lb);
   function closeLb(){lb.classList.remove('show');}
   lb.addEventListener('click',closeLb); document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
-  document.querySelectorAll('.proof figure').forEach(function(f){
+  document.querySelectorAll('.proof figure, .jobs figure').forEach(function(f){
     var box=f.querySelector('.img'); if(!box) return; box.setAttribute('tabindex','0'); box.setAttribute('role','button'); box.setAttribute('aria-label','Enlarge screenshot');
     function open(){var im=box.querySelector('img'); lb.querySelector('img').src=im.src; lb.querySelector('img').alt=im.alt;
       var c=f.querySelector('figcaption'); lb.querySelector('p').textContent=c?c.textContent.replace(/^(.*?)([A-Z])/,'$1 · $2'):''; lb.classList.add('show');}

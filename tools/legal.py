@@ -114,7 +114,7 @@ COOKIES = f'''
 <tr><td>Marketing</td><td>Lets Meta measure and personalize our ads, and measure what happens after you click one. Only after you accept.</td><td>Meta Pixel (e.g. _fbp, _fbc)</td><td>Up to 90 days</td></tr>
 <tr><td>Embedded video</td><td>Videos only load when you press play, using YouTube's privacy-enhanced mode. YouTube may then set its own cookies.</td><td>youtube-nocookie.com</td><td>Set by YouTube</td></tr></table>
 <h2>Other websites we link to</h2>
-<p>When you click "Book your free call" or "Watch the free training" you move to other pages of ours (ugckickstarter.com and use.ugckickstarter.com) and to our booking tool, which may use their own cookies. Social platforms such as Instagram and YouTube have their own policies.</p>
+<p>When you click "Book your call" or "Watch the free training" you move to other pages of ours (ugckickstarter.com and use.ugckickstarter.com) and to our booking tool, which may use their own cookies. Social platforms such as Instagram and YouTube have their own policies.</p>
 <h2>Managing cookies in your browser</h2>
 <p>You can also block or delete cookies in your browser settings. If you block necessary cookies, some parts of the site may not work.</p>
 <h2>Contact</h2>

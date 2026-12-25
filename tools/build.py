@@ -36,7 +36,7 @@ home = f"""
 <div class="eyebrow rv">The place to start with UGC</div>
 <h1 class="rv">Get paid for UGC, <span class="serif">around your 9 to 5.</span> {hl("No followers needed.")}</h1>
 <p class="lead rv">Making videos for brands takes time and work. I show you step by step how to do it, and we place you on paid brand deals.</p>
-<div class="btn-row rv"><a class="btn btn-primary" href="{BOOK}">Book your free call</a><a class="btn btn-ghost" href="/results/">See the results</a></div>
+<div class="btn-row rv"><a class="btn btn-primary" href="{BOOK}">Book your call</a><a class="btn btn-ghost" href="/results/">See the results</a></div>
 <div class="assure rv"><span>Free and no strings attached</span></div>
 </div>
 <div class="hero-art rv" aria-hidden="false">
@@ -57,9 +57,9 @@ home = f"""
 <section><div class="wrap">
 <div class="sec-head"><div class="eyebrow">Does this sound familiar?</div><h2>You want more, but you keep <span class="serif">running into the same wall.</span></h2>
 <p class="lead">It is not you. Nobody showed you the door, and you are missing a clear plan and someone who walks you through it.</p></div>
-<div class="bubbles rv"><div class="bubble q"><div class="ico">1</div><p>You work 45 to 60 hours a week, and your income stops where someone else's pay plan says it does.</p></div><div class="bubble q"><div class="ico">2</div><p>You get home feeling like there is no time left, and the evenings disappear into scrolling.</p></div><div class="bubble q"><div class="ico">3</div><p>You already tried a course that did not work, so now you doubt whether making money online is real for you.</p></div><div class="bubble q"><div class="ico">4</div><p>Nobody ever showed you the door, while people your age are getting paid to make content.</p></div><div class="bubble q"><div class="ico">5</div><p>You think you need a following first, or a pile of free product, and you are afraid UGC will not work for you either.</p></div><div class="bubble q"><div class="ico">6</div><p>You know you have more in you, and you are scared that in five years your life looks exactly like it does now.</p></div></div>
+<div class="bubbles rv"><div class="bubble q"><div class="ico">1</div><p>You work 45 to 60 hours a week, and your income stops where someone else's pay plan says it does.</p></div><div class="bubble q"><div class="ico">2</div><p>You get home feeling like there is no time left, and the evenings disappear into scrolling.</p></div><div class="bubble q"><div class="ico">3</div><p>You already tried YouTube videos or even a course that did not work, so now you doubt whether making good money online is even realistic.</p></div><div class="bubble q"><div class="ico">4</div><p>Nobody ever showed you the door, while people your age are getting paid to make content.</p></div><div class="bubble q"><div class="ico">5</div><p>You think you need a following first, or a pile of free product, and you are afraid UGC will not work for you either.</p></div><div class="bubble q"><div class="ico">6</div><p>You know you have more in you, and you are scared that in five years your life looks exactly like it does now.</p></div></div>
 <p class="pain-close rv">Sound like you? That is what UGC Kickstarter is for. We give you a clear plan and help you step by step, so you do not have to do it alone.</p>
-<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your free call</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div>
 </div></section>
 
 <section class="tint"><div class="wrap">
@@ -122,7 +122,7 @@ program = f"""
 <section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / The program</div>
 <div class="eyebrow">The program</div><h1>From <span class="serif">zero deals</span> to paid campaigns.</h1>
 <p class="lead">Coaching, training, community and deal placement in one program, built for people who work full time.</p>
-<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your free call</a></div></div></section>
+<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div></div></section>
 
 <section style="padding-top:30px"><div class="wrap">
 <div class="sec-head"><h2>What is <span class="serif">inside.</span></h2></div>
@@ -135,6 +135,12 @@ program = f"""
 <div class="card pad rv"><h3>A private community</h3><p>Other creators doing the same thing, sharing wins, campaigns and what is working right now.</p></div>
 </div>
 <div class="card pad rv" style="margin-top:22px"><h3>After your first deals</h3><p>Once you are placed, we focus on doing it faster and stacking more: cutting content hours, handling brand communication and building recurring relationships, not just one-off jobs.</p></div>
+<div class="card pad rv" style="margin-top:22px"><h3>New job opportunities, every single day</h3><p>We post paid job opportunities in the community every single day, so there is always something to apply for. Here are a few that were posted recently.</p>
+<div class="jobs">
+<figure><div class="img"><img src="/img/proof/job-launchpoint-45-trial.webp" alt="Community post: a couple of spots open for the Launchpoint campaign, $45 trial" loading="lazy"></div><figcaption>A Launchpoint campaign with a $45 trial.</figcaption></figure>
+<figure><div class="img"><img src="/img/proof/job-pure-poker-50-base.webp" alt="Community post: creators wanted for Pure Poker, $50 base, 5 posts a day" loading="lazy"></div><figcaption>Pure Poker: $50 base, 5 posts a day.</figcaption></figure>
+<figure><div class="img"><img src="/img/proof/job-gannon-trybe-creators.webp" alt="Community post from Gannon Dykstra: creators needed for campaigns on Trybe" loading="lazy"></div><figcaption>Creators needed for campaigns on Trybe.</figcaption></figure>
+</div></div>
 </div></section>
 
 <section class="tint"><div class="wrap">
@@ -234,7 +240,7 @@ results = f"""
 {video("zD27xEkag-E", "Malachi's story", "Malachi.", "Made $10K in his first 3 months of UGC, at 18 years old, just after dropping out of college.")}
 {video("owUOu4vg7zc", "Malik's story", "Malik.", "From a warehouse job to around $8K a month with UGC.")}
 </div>
-<div class="btn-row"><a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">More on Blaze's YouTube channel</a></div>
+<div class="btn-row"><a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">More on my YouTube channel</a></div>
 </div></section>
 
 <section class="tint"><div class="wrap">
@@ -305,14 +311,10 @@ contact = f'''
 <div class="eyebrow">Contact</div><h1>Let's <span class="serif">talk.</span></h1>
 <p class="lead">The fastest way to get an answer is to book a free call. For anything else, reach us below.</p></div></section>
 <section style="padding-top:30px"><div class="wrap"><div class="contact-grid">
-<div class="card contact-card rv"><h3>Book a free call</h3><p>Pick a time that works for you. We talk about your situation and tell you honestly if this is a fit.</p>
-<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your free call</a></div>
-<p class="fine" style="margin-top:14px">Prefer to watch first? <a href="{VSL}">Watch the free training</a>.</p></div>
-<div class="card contact-card rv"><h3>Other ways to reach us</h3>
-<dl><dt>Email</dt><dd>{ph("CONTACT EMAIL")}</dd>
-<dt>Company</dt><dd>{ph("COMPANY LEGAL NAME")}</dd>
-<dt>Address</dt><dd>{ph("COMPANY ADDRESS")}</dd>
-<dt>Follow</dt><dd><a href="{YT}" target="_blank" rel="noopener">YouTube</a> &middot; <a href="{IG}" target="_blank" rel="noopener">Instagram</a></dd></dl></div>
+<div class="card contact-card rv"><h3>Book your call</h3><p>We look together at your situation and where you want to go, and see if this fits. If it is a fit on both ends, we talk next steps. No strings attached.</p>
+<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div></div>
+<div class="card contact-card rv"><h3>Direct contact</h3><p>Do you have a question? Send me a message on <a href="{IG}" target="_blank" rel="noopener">@blaze_shetler</a> on Instagram and I will get back to you personally.</p>
+<p class="follow">Follow me</p>{SOCIAL}</div>
 </div></div></section>
 '''
 write("contact.html", page("contact.html", "Contact | UGC Kickstarter",
@@ -323,7 +325,7 @@ legal.build(write)
 
 write("404.html", page("404.html", "Page not found | UGC Kickstarter", "Page not found.",
  f'<script>(function(){{var p=location.pathname;if(/^\\/(start|overview|book-a-call|dashboard)(\\/|$)/.test(p)){{location.replace("{APP}"+p+location.search+location.hash)}}}})();</script>'+
- f'<section class="hero"><div class="wrap center"><div class="eyebrow">404</div><h1>This page <span class="serif">does not exist.</span></h1><p class="lead">The link may be old or mistyped.</p><div class="btn-row"><a class="btn btn-primary" href="/">Back to home</a><a class="btn btn-ghost" href="{BOOK}">Book your free call</a></div></div></section>'))
+ f'<section class="hero"><div class="wrap center"><div class="eyebrow">404</div><h1>This page <span class="serif">does not exist.</span></h1><p class="lead">The link may be old or mistyped.</p><div class="btn-row"><a class="btn btn-primary" href="/">Back to home</a><a class="btn btn-ghost" href="{BOOK}">Book your call</a></div></div></section>'))
 
 # ---- old funnel links keep working: redirect to the funnel app, keeping ?utm=... and #hash ----
 def redirect_page(path):

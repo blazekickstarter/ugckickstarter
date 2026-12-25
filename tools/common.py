@@ -31,7 +31,8 @@ EARNINGS_DISCLAIMER = ("IMPORTANT: Results are not typical. We do not guarantee 
 def ph(t):
     return f'<span class="ph">[{t}]</span>'
 
-OVAL = ''  # the circle is drawn by assets/site.js so it always closes completely
+OVAL = ('<svg viewBox="0 0 620 250" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" '
+        'd="M148 34 C 290 4, 480 12, 556 62 C 610 100, 592 168, 466 204 C 340 238, 118 234, 54 176 C 6 130, 44 64, 200 42"/></svg>')
 
 def hl(t):
     return f'<span class="hl">{t}{OVAL}</span>'
@@ -44,7 +45,7 @@ def header(cur):
     links = "".join(f'<a href="{URLMAP[h]}"{cur_attr if h == cur else ""}>{t}</a>' for h, t in NAV)
     return f'''<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="UGC Kickstarter home"><img class="logo-img" src="{LOGO}" alt="UGC Kickstarter" width="140" height="48"></a>
-<nav class="nav" id="nav" aria-label="Main">{links}<a class="btn btn-primary btn-sm" href="{BOOK}">Book your free call</a></nav>
+<nav class="nav" id="nav" aria-label="Main">{links}<a class="btn btn-primary btn-sm" href="{BOOK}">Book your call</a></nav>
 <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </div></header>'''
 
@@ -63,7 +64,7 @@ def footer():
 <p>{org}</p>
 <p>&copy; 2026 UGC Kickstarter. All rights reserved.</p>
 </div></div></footer>
-<div class="mbar"><a class="btn btn-primary" href="{BOOK}">Book your free call</a></div>
+<div class="mbar"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div>
 <script src="/assets/site.js" defer></script>'''
 
 def page(fname, title, desc, body, cur=None, extra_head=""):
@@ -91,9 +92,9 @@ def page(fname, title, desc, body, cur=None, extra_head=""):
 
 def cta_band(title=None, text=None):
     title = title or 'Curious if this <span class="serif">fits you?</span>'
-    text = text or "Book your free call and we will look at your situation together. We will see you there!"
+    text = text or "Book your call and we will look at your situation together. We will see you there!"
     return f'''<section><div class="wrap"><div class="cta rv"><div class="eyebrow" style="color:var(--or-l)">Your next step</div><h2>{title}</h2><p>{text}</p>
-<div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{BOOK}">Book your free call</a></div>
+<div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div>
 <div class="assure"><span>Free and no strings attached</span><span>Honest advice, even if it is not a fit</span><span>A concrete plan for you</span></div></div></div></section>'''
 
 def disc_box(extra=""):
@@ -108,7 +109,7 @@ def video(yid, title, cap, sub):
 PROOF = {
  "mmiret-1.6m": ("mmiret-higgsfield-1-6m", "mmiret", "One campaign video hit 1.6M views. $4,550 from that single video.", False),
  "mmiret-10k": ("mmiret-first-10k-month", "mmiret", "Shared his first $10K month, with the month only half over.", False),
- "rachel-10k": ("rachel-first-10k-month", "Rachel Bammel", "Officially hit her first $10K month.", False),
+ "rachel-10k": ("rachel-first-10k-month", "Rachel Bammel", "Officially hit her first $10K month after doing UGC for 2 months.", False),
  "rachel-5": ("rachel-5-brands-5k-retainers", "Rachel Bammel", "One week in: contracts with 5 brands and $5K in monthly retainers, plus 13 brands sending free product.", False),
  "rachel-2m": ("rachel-2m-views", "Rachel Bammel", "Hit her second 2M+ view campaign video in a single month.", False),
  "rachel-focus": ("rachel-6k-and-3k", "Rachel Bammel", "Cut back to two campaigns, focused on her content, and reached the highest payout in the brand.", False),
