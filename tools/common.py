@@ -32,7 +32,8 @@ def ph(t):
     return f'<span class="ph">[{t}]</span>'
 
 OVAL = ('<svg viewBox="0 0 620 250" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" '
-        'd="M148 34 C 290 4, 480 12, 556 62 C 610 100, 592 168, 466 204 C 340 238, 118 234, 54 176 C 6 130, 44 64, 200 42"/></svg>')
+        'd="M148 34 C 290 4, 480 12, 556 62 C 610 100, 592 168, 466 204 C 340 238, 118 234, 54 176 C 6 130, 44 64, 200 42"/>'
+        '<path class="late" pathLength="1" d="M170 16 C 230 10, 300 8, 370 12"/></svg>')
 
 def hl(t):
     return f'<span class="hl">{t}{OVAL}</span>'
@@ -78,6 +79,8 @@ def page(fname, title, desc, body, cur=None, extra_head=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="UGC Kickstarter">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
 <meta name="theme-color" content="#fbfaf7">
+<link rel="icon" type="image/png" href="https://use.ugckickstarter.com/brand/favicon.png">
+<link rel="apple-touch-icon" href="https://use.ugckickstarter.com/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 {extra_head}</head>
