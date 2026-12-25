@@ -317,7 +317,22 @@ write("contact.html", page("contact.html", "Contact | UGC Kickstarter",
 legal.build(write)
 
 write("404.html", page("404.html", "Page not found | UGC Kickstarter", "Page not found.",
+ f'<script>(function(){{var p=location.pathname;if(/^\\/(start|overview|book-a-call|dashboard)(\\/|$)/.test(p)){{location.replace("{APP}"+p+location.search+location.hash)}}}})();</script>'+
  f'<section class="hero"><div class="wrap center"><div class="eyebrow">404</div><h1>This page <span class="serif">does not exist.</span></h1><p class="lead">The link may be old or mistyped.</p><div class="btn-row"><a class="btn btn-primary" href="index.html">Back to home</a><a class="btn btn-ghost" href="{BOOK}">Book your free call</a></div></div></section>'))
+
+# ---- old funnel links keep working: redirect to the funnel app, keeping ?utm=... and #hash ----
+def redirect_page(path):
+    target = f"{APP}/{path}"
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting...</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{target}">'
+            f'<noscript><meta http-equiv="refresh" content="0;url={target}"></noscript>'
+            f'<script>location.replace("{target}"+location.search+location.hash)</script></head>'
+            f'<body><p>Redirecting to <a href="{target}">{target}</a></p></body></html>')
+for d in ["start", "overview", "book-a-call", "dashboard"]:
+    os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+    with open(os.path.join(ROOT, d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(redirect_page(d))
+    print("wrote", d + "/index.html")
 
 # robots + sitemap + CNAME
 pages = ["", "program.html", "blaze.html", "results.html", "how-it-works.html", "faq.html", "contact.html",
@@ -328,6 +343,6 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
 with open(os.path.join(ROOT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 with open(os.path.join(ROOT, "CNAME"), "w") as f:
-    f.write("www.ugckickstarter.com\n")
+    f.write("ugckickstarter.com\n")
 open(os.path.join(ROOT, ".nojekyll"), "w").close()
 print("done")

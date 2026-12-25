@@ -1,8 +1,9 @@
 # Shared layout and data for the UGC Kickstarter static site.
 # Run:  python3 tools/build.py   (writes the .html files into the repo root)
 
-SITE = "https://www.ugckickstarter.com"
-BOOK = "https://ugckickstarter.com/book-a-call"      # Maxed booking form (root domain stays as is)
+SITE = "https://ugckickstarter.com"
+APP = "https://use.ugckickstarter.com"                # funnel app on Vercel (start, overview, book-a-call, dashboard)
+BOOK = APP + "/book-a-call"                          # Maxed booking form
 VSL = "https://use.ugckickstarter.com/start"         # free training video page
 IG = "https://www.instagram.com/blaze_shetler/"
 TT = "https://www.tiktok.com/@blaze_shetler"
