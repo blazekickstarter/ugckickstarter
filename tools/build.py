@@ -126,7 +126,7 @@ write("index.html", page("index.html", "UGC Kickstarter | UGC Coaching for Peopl
 
 # ====================== PROGRAM ======================
 program = f"""
-<section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / The program</div>
+<section class="phead phc"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / The program</div>
 <div class="eyebrow">The program</div><h1>From <span class="serif">zero deals</span> to paid campaigns.</h1>
 <p class="lead">Coaching, training, community and deal placement in one program, built for people who work full time.</p>
 <div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your call &rarr;</a></div></div></section>
@@ -236,7 +236,7 @@ write("blaze.html", page("blaze.html", "Blaze Shetler: From a $16/Hour Job to UG
 
 # ====================== RESULTS ======================
 results = f"""
-<section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Results</div>
+<section class="phead phc"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Results</div>
 <div class="eyebrow">Results</div><h1>People like you, <span class="serif">who just started.</span></h1>
 <p class="lead">Everything on this page was posted by students in our community or left as a review. We show it as it was posted. Results differ per person and are not guaranteed.</p>
 {disc_box()}</div></section>
@@ -277,7 +277,7 @@ write("results.html", page("results.html", "UGC Results and Student Stories | UG
 
 # ====================== HOW IT WORKS ======================
 how = f"""
-<section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / How it works</div>
+<section class="phead phc"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / How it works</div>
 <div class="eyebrow">This is how it works</div><h1>From your first call to <span class="serif">your first paid deal.</span></h1>
 <p class="lead">A simple path, built around the hours you actually have.</p></div></section>
 

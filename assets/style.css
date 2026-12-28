@@ -381,3 +381,11 @@ section:not(.hero) .btn-row{justify-content:center}
 @media(max-width:640px){.bubbles.pain{grid-template-columns:1fr}}
 /* v9: sticky mobile bar button back to full size */
 .mbar .btn{width:100%;min-width:0;padding:13px 22px;font-size:15px}
+/* v10: centered page heads, left-aligned steps and cards */
+.phc{text-align:center}
+.phc h1,.phc .lead{margin-left:auto;margin-right:auto}
+.phc .lead{max-width:640px}
+.allc .tl,.allc .card,.allc .fine{text-align:left}
+.allc .timeline{max-width:760px;margin-left:auto;margin-right:auto}
+.allc .fine{max-width:760px;margin-left:auto;margin-right:auto}
+.allc .card h3{text-align:left}
