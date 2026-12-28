@@ -371,3 +371,4 @@ section:not(.hero) .btn-row{justify-content:center}
   .btn-row{justify-content:center}
   .btn-row .btn{flex:0 1 auto;min-width:58%}
 }
+.prog .card .ico{width:44px;height:44px;border-radius:50%;background:var(--peach2);color:var(--or-d);display:grid;place-items:center;margin-bottom:16px}
