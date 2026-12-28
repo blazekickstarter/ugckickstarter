@@ -69,7 +69,7 @@ home = f"""
 <div class="card pad rv"><h3>1:1 coaching</h3><p>We guide you personally, step by step. You can always ask your questions.</p></div>
 <div class="card pad rv"><h3>A clear plan</h3><p>Everyone starts from a different place, so we make a plan that fits you and work through it together.</p></div>
 <div class="card pad rv"><h3>Paid deal placement</h3><p>After a call with us, we place you on paid brand deals directly. No cold pitching to land your first one.</p></div>
-<div class="card pad rv"><h3>A portfolio brands take seriously</h3><p>You record demo videos and we help you turn them into a portfolio that is ready before a brand ever sees it.</p></div>
+<div class="card pad rv"><h3>A portfolio that brands take serious</h3><p>You record demo videos and we help you turn them into a portfolio that is ready before a brand ever sees it.</p></div>
 <div class="card pad rv"><h3>A tight community</h3><p>Live group calls and a private community with people who lift each other up. You are never on your own.</p></div>
 <div class="card pad rv"><h3>A skill that is yours</h3><p>You learn to make videos for brands that sell. Nobody can take that skill away from you.</p></div>
 </div>
@@ -87,10 +87,10 @@ home = f"""
 <div class="sec-head"><div class="eyebrow">Why people trust us</div><h2>Trust is earned. <span class="serif">We get that.</span></h2></div>
 <div class="bubbles">
 <div class="bubble rv"><div class="ico">1</div><h3>Built around your 9 to 5</h3><p>You do not have to quit anything. We plan the work around the hours you actually have after your job.</p></div>
-<div class="bubble rv"><div class="ico">2</div><h3>No followers, no free-product trap</h3><p>You do not need an audience. We aim for paid brand deals, not only free product.</p></div>
+<div class="bubble rv"><div class="ico">2</div><h3>No followers, no free-product trap</h3><p>You do not need an audience. We aim for paid brand deals, not only free products.</p></div>
 <div class="bubble rv"><div class="ico">3</div><h3>We place you on deals</h3><p>You do not have to cold pitch brands alone. After a call with us, we place you on paid brand deals directly.</p></div>
 <div class="bubble rv"><div class="ico">4</div><h3>Real students, shown as posted</h3><p>The screenshots and stories on this site come from students, unedited. Not every result is typical, and we say so.</p></div>
-<div class="bubble rv"><div class="ico">5</div><h3>Honest on the call</h3><p>If it does not fit you, we tell you. We would rather lose a call than waste your money.</p></div>
+<div class="bubble rv"><div class="ico">5</div><h3>Honest on the call</h3><p>If it does not fit you, we tell you. We will never take you on if it's not the right fit on both ends.</p></div>
 <div class="bubble rv"><div class="ico">6</div><h3>You do not do it alone</h3><p>1:1 coaching, live group calls and a private community, so you always have someone to ask.</p></div>
 </div>
 </div></section>
