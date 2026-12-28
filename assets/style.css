@@ -212,6 +212,8 @@ section{padding:64px 0}
 /* sticky mobile CTA */
 .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,250,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 .mbar .btn{width:100%}
+.mbar{transform:translateY(115%);transition:transform .3s ease}.mbar.show{transform:none}
+@media(max-width:760px){.hero .assure{justify-content:center;text-align:center}}
 
 /* cookie banner */
 .cb{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:560px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -16px rgba(28,27,25,.35);padding:22px;display:none}

@@ -66,7 +66,7 @@ def footer():
 <p>{org}</p>
 <p>&copy; 2026 UGC Kickstarter. All rights reserved.</p>
 </div></div></footer>
-<div class="mbar"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div>
+<div class="mbar"><a class="btn btn-primary" href="{BOOK}">Book your call &rarr;</a></div>
 <script src="/assets/site.js" defer></script>'''
 
 import json as _j
@@ -106,8 +106,8 @@ def cta_band(title=None, text=None):
     title = title or 'Curious if this <span class="serif">fits you?</span>'
     text = text or "Book your call and we will look at your situation together. We will see you there!"
     return f'''<section><div class="wrap"><div class="cta rv"><div class="eyebrow" style="color:var(--or-l)">Your next step</div><h2>{title}</h2><p>{text}</p>
-<div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div>
-<div class="assure"><span>Free and no strings attached</span><span>Honest advice, even if it is not a fit</span><span>A concrete plan for you</span></div></div></div></section>'''
+<div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{BOOK}">Book your call &rarr;</a></div>
+<div class="assure"><span>Free call, no strings attached</span><span>Honest advice, even if it is not a fit</span><span>A concrete plan for you</span></div></div></div></section>'''
 
 def disc_box(extra=""):
     return f'<div class="disc rv"><b>Results are individual.</b> {EARNINGS_DISCLAIMER} {extra}</div>'

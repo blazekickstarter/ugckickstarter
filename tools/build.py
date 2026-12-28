@@ -38,8 +38,8 @@ home = f"""
 <div class="eyebrow rv">The place to start with UGC</div>
 <h1 class="rv">Get paid for UGC, <span class="serif">around your 9 to 5.</span> {hl("No followers needed.")}</h1>
 <p class="lead rv">Making videos for brands takes time and work. I show you step by step how to do it, and we place you on paid brand deals.</p>
-<div class="btn-row rv"><a class="btn btn-primary" href="{BOOK}">Book your call</a><a class="btn btn-ghost" href="/results/">See the results</a></div>
-<div class="assure rv"><span>Free and no strings attached</span></div>
+<div class="btn-row rv"><a class="btn btn-primary" href="{BOOK}">Book your call &rarr;</a><a class="btn btn-ghost" href="/results/">See the results</a></div>
+<div class="assure rv"><span>Free call, no strings attached</span></div>
 </div>
 <div class="hero-art rv" aria-hidden="false">
 <div class="shot shot-a"><img src="/img/proof/rachel-5-brands-5k-retainers.webp" alt="Student message about contracts with 5 brands and $5K in monthly retainers in her first week"></div>
@@ -61,7 +61,7 @@ home = f"""
 <p class="lead">It is not you. Nobody showed you the door, and you are missing a clear plan and someone who walks you through it.</p></div>
 <div class="bubbles rv"><div class="bubble q"><div class="ico">1</div><p>You work 45 to 60 hours a week, and your income stops where someone else's pay plan says it does.</p></div><div class="bubble q"><div class="ico">2</div><p>You get home feeling like there is no time left, and the evenings disappear into scrolling.</p></div><div class="bubble q"><div class="ico">3</div><p>You already tried YouTube videos or even a course that did not work, so now you doubt whether making good money online is even realistic.</p></div><div class="bubble q"><div class="ico">4</div><p>Nobody ever showed you the door, while people your age are getting paid to make content.</p></div><div class="bubble q"><div class="ico">5</div><p>You think you need a following first, or a pile of free product, and you are afraid UGC will not work for you either.</p></div><div class="bubble q"><div class="ico">6</div><p>You know you have more in you, and you are scared that in five years your life looks exactly like it does now.</p></div></div>
 <p class="pain-close rv">Sound like you? That is what UGC Kickstarter is for. We give you a clear plan and help you step by step, so you do not have to do it alone.</p>
-<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your call &rarr;</a></div>
 </div></section>
 
 <section class="tint"><div class="wrap">
@@ -129,7 +129,7 @@ program = f"""
 <section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / The program</div>
 <div class="eyebrow">The program</div><h1>From <span class="serif">zero deals</span> to paid campaigns.</h1>
 <p class="lead">Coaching, training, community and deal placement in one program, built for people who work full time.</p>
-<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div></div></section>
+<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your call &rarr;</a></div></div></section>
 
 <section style="padding-top:30px"><div class="wrap">
 <div class="sec-head"><h2>What is <span class="serif">inside.</span></h2></div>
@@ -319,7 +319,7 @@ contact = f'''
 <p class="lead">The fastest way to get an answer is to book a free call. For anything else, reach us below.</p></div></section>
 <section style="padding-top:30px"><div class="wrap"><div class="contact-grid">
 <div class="card contact-card rv"><h3>Book your call</h3><p>We look together at your situation and where you want to go, and see if this fits. If it is a fit on both ends, we talk next steps. No strings attached.</p>
-<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div></div>
+<div class="btn-row"><a class="btn btn-primary" href="{BOOK}">Book your call &rarr;</a></div></div>
 <div class="card contact-card rv"><h3>Direct contact</h3><p>Do you have a question? Send me a message on <a href="{IG}" target="_blank" rel="noopener">@blaze_shetler</a> on Instagram and I will get back to you personally.</p>
 <p class="follow">Follow me</p>{SOCIAL}</div>
 </div></div></section>

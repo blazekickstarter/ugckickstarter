@@ -130,3 +130,8 @@
   var existing=read();
   if(existing){apply(existing);} else {apply(null); build(); banner.classList.add('show');}
 })();
+
+/* mobile sticky CTA: only after the stats strip (home) or after the hero (other pages) */
+(function(){var m=document.querySelector('.mbar');if(!m)return;var t=document.querySelector('.stats')||document.querySelector('.hero');if(!t){m.classList.add('show');return}
+function f(){var r=t.getBoundingClientRect();m.classList.toggle('show',r.bottom<window.innerHeight*0.6)}
+window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f();})();
