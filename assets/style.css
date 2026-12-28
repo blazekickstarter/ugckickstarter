@@ -372,3 +372,10 @@ section:not(.hero) .btn-row{justify-content:center}
   .btn-row .btn{flex:0 1 auto;min-width:58%}
 }
 .prog .card .ico{width:44px;height:44px;border-radius:50%;background:var(--peach2);color:var(--or-d);display:grid;place-items:center;margin-bottom:16px}
+/* v8: pain points as compact rectangles, trust icons */
+.bubbles.pain{grid-template-columns:repeat(2,1fr);gap:14px}
+.bubble.q{display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:20px}
+.bubble.q .ico{flex:none;margin:0;width:34px;height:34px;font-size:14px;background:#fde4e0;color:#c2410c}
+.bubble.q p{font-size:15px;line-height:1.5;font-weight:500;margin:0}
+.bubble .ico svg{display:block}
+@media(max-width:640px){.bubbles.pain{grid-template-columns:1fr}}
