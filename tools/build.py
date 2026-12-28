@@ -112,8 +112,8 @@ home = f"""
 
 {cta_band()}
 """
-write("index.html", page("index.html", "UGC Kickstarter | Get paid for UGC around your 9 to 5",
-     "UGC coaching and deal placement for people with full-time jobs. Build a portfolio and get placed on paid brand deals. No followers needed.",
+write("index.html", page("index.html", "UGC Coaching for People With a 9 to 5 | UGC Kickstarter",
+     "Get paid for UGC around your full-time job. 1:1 coaching, a portfolio and placement on paid brand deals. No followers needed. Book your call.",
      home, extra_head=faq_jsonld(FAQ)))
 
 # ====================== PROGRAM ======================
@@ -162,8 +162,8 @@ program = f"""
 
 {cta_band()}
 """
-write("program.html", page("program.html", "The Program | UGC Kickstarter",
-     "What is inside UGC Kickstarter: training, demo portfolio, paid deal placement, coaching calls and a private community for people with full-time jobs.", program))
+write("program.html", page("program.html", "UGC Coaching Program: Portfolio and Paid Brand Deals",
+     "Inside the UGC Kickstarter program: training, a demo portfolio, 1:1 coaching, live calls, a community and placement on paid brand deals.", program))
 
 # ====================== BLAZE ======================
 blaze = f"""
@@ -223,8 +223,8 @@ blaze = f"""
 
 {cta_band()}
 """
-write("blaze.html", page("blaze.html", "Blaze Shetler | UGC Kickstarter",
-     "Blaze Shetler went from a $16 an hour blue collar job to UGC brand deals, and has coached 115+ creators. Read why he does this.", blaze))
+write("blaze.html", page("blaze.html", "Blaze Shetler: From a $16/Hour Job to UGC Coach",
+     "Blaze Shetler went from a $16 an hour blue collar job to paid UGC brand deals and has coached 115+ creators. Read his story.", blaze))
 
 # ====================== RESULTS ======================
 results = f"""
@@ -264,8 +264,8 @@ results = f"""
 
 {cta_band()}
 """
-write("results.html", page("results.html", "Results and Student Stories | UGC Kickstarter",
-     "Real screenshots, reviews and video stories from UGC Kickstarter students. Results differ per person and are not guaranteed.", results))
+write("results.html", page("results.html", "UGC Results and Student Stories | UGC Kickstarter",
+     "Real screenshots, reviews and video stories from UGC creators who started with a 9 to 5. Results are individual and not guaranteed.", results))
 
 # ====================== HOW IT WORKS ======================
 how = f"""
@@ -290,8 +290,8 @@ how = f"""
 
 {cta_band()}
 """
-write("how-it-works.html", page("how-it-works.html", "How It Works | UGC Kickstarter",
-     "Book a call, make a plan, train, build your portfolio and get placed on paid brand deals. How UGC Kickstarter works around a full-time job.", how))
+write("how-it-works.html", page("how-it-works.html", "How UGC Coaching Works: From Call to First Paid Deal",
+     "Book a call, make a plan, train, build your portfolio and get placed on paid brand deals, all around your full-time job.", how))
 
 # ====================== FAQ ======================
 faq = f"""
@@ -301,8 +301,8 @@ faq = f"""
 <section style="padding-top:20px"><div class="wrap"><div class="faq">{faq_html(FAQ)}</div>{disc_box()}</div></section>
 {cta_band()}
 """
-write("faq.html", page("faq.html", "FAQ | UGC Kickstarter",
-     "Answers to common questions about UGC Kickstarter: followers, time, cost, results, guarantees and who the program is for.", faq, extra_head=faq_jsonld(FAQ)))
+write("faq.html", page("faq.html", "UGC FAQ: Followers, Time, Cost and Results",
+     "Answers to common questions about starting UGC with a full-time job: followers, time, cost, results, guarantees and who it is for.", faq, extra_head=faq_jsonld(FAQ)))
 
 # ====================== CONTACT ======================
 contact = f'''
@@ -316,8 +316,78 @@ contact = f'''
 <p class="follow">Follow me</p>{SOCIAL}</div>
 </div></div></section>
 '''
-write("contact.html", page("contact.html", "Contact | UGC Kickstarter",
-     "Book a free call with UGC Kickstarter or get in touch with the team.", contact))
+write("contact.html", page("contact.html", "Contact UGC Kickstarter | Book Your Call",
+     "Book your call with UGC Kickstarter or send Blaze a message on Instagram.", contact))
+
+
+# ====================== GUIDES (SEO) ======================
+G1_FAQ=[("Can I do UGC with a full-time job?","Yes. UGC is project work you can record and edit in the evening or on weekends. Plan fixed time blocks and only accept what you can deliver on time."),
+ ("Do I need followers to get paid for UGC?","No. Brands pay UGC creators for the videos they make, not for the size of their audience. You deliver the video, and the brand uses it."),
+ ("How do I get my first UGC deal with no portfolio?","Record a few demo videos for products you already have, then send them to brands or apply through campaigns. A coach can place you on deals directly, as we do in our program.")]
+g1 = f"""
+<section class="phead"><div class="wrap narrow"><div class="crumbs"><a href="/">Home</a> / How to start UGC</div>
+<div class="eyebrow">Guide</div><h1>How to start UGC <span class="serif">with a full-time job and no followers.</span></h1>
+<p class="lead">A plain-English guide from Blaze Shetler: what UGC is, what you need, and how to fit it around a 9 to 5.</p></div></section>
+<section style="padding-top:10px"><div class="wrap narrow legal-ish">
+<h2>What is UGC?</h2>
+<p>UGC stands for user-generated content. As a UGC creator you make short videos for brands, for example someone talking about a product, showing it in use or reacting to it. The brand then uses your video in its own ads and pages. You are not posting to your own audience, which is why you do not need followers.</p>
+<h2>What you need to start</h2>
+<p>A smartphone, decent light near a window, and a few products you already own. You do not need expensive gear. What matters is that your videos are clear, show the product well and hold attention in the first seconds.</p>
+<h2>Step by step</h2>
+<ol class="simple-ol">
+<li><b>Record 3 to 5 demo videos.</b> Use products you already have. These are your portfolio before you have any clients.</li>
+<li><b>Pick a simple niche.</b> Beauty, tech, apps, fitness or home are common. Pick something you can talk about naturally.</li>
+<li><b>Send your work to brands or apply to campaigns.</b> Volume matters. Most beginners stall here because they send too little, or nothing at all.</li>
+<li><b>Deliver on time, then ask for more.</b> Brands that like your videos often come back. Recurring work is worth more than one-off jobs.</li>
+</ol>
+<h2>Fitting UGC around your job</h2>
+<p>I started while I still had my blue collar job. After long shifts I spent 1 to 2 hours a day recording videos for brands. Block fixed times in your week, batch your filming on one evening, and never promise more than you can finish. Keep your job until your UGC income is steady.</p>
+<h2>Where coaching fits</h2>
+<p>You can learn most of this alone. What takes the longest is finding brands and getting the first deals. In our program, we coach you step by step and place you on paid brand deals directly. <a href="/the-program/">See what is inside the program</a> or <a href="{BOOK}">book your call</a> and we will tell you honestly if it fits.</p>
+<h2>Questions</h2>
+<div class="faq" style="margin:0">{"".join(f'<details class="rv"><summary>{q}</summary><div class="ans"><p>{a}</p></div></details>' for q,a in G1_FAQ)}</div>
+{disc_box()}
+</div></section>
+{cta_band()}
+"""
+def _ld(faq):
+    import json
+    return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]})+'</script>'
+write("guide-start.html", page("guide-start.html","How to Start UGC With a Full-Time Job (No Followers)",
+  "How to start UGC next to your 9 to 5 with no followers: what UGC is, what you need, a 4-step plan and how to fit it around your job.", g1, extra_head=_ld(G1_FAQ)))
+
+G2_FAQ=[("How much do beginner UGC creators charge per video?","Published guides commonly quote about $75 to $400 per video for beginners, depending on niche, usage rights and who you ask. These are market estimates, not promises of income."),
+ ("Do UGC creators earn monthly retainers?","Some do. Depending on the brand and agreement, deals can include monthly retainers plus performance bonuses, instead of random one-off videos. This is not guaranteed."),
+ ("Can UGC replace a full-time salary?","For some creators it can, but results vary a lot with effort, skill, niche and market conditions. Most people start part-time next to a job.")]
+g2 = f"""
+<section class="phead"><div class="wrap narrow"><div class="crumbs"><a href="/">Home</a> / What UGC creators earn</div>
+<div class="eyebrow">Guide</div><h1>How much do UGC creators <span class="serif">really make?</span></h1>
+<p class="lead">A realistic look at UGC rates and income, with the caveats that matter.</p></div></section>
+<section style="padding-top:10px"><div class="wrap narrow legal-ish">
+<h2>Typical rates per video</h2>
+<p>There is no fixed price. Published guides for beginners commonly quote somewhere between about $75 and $400 per video. Where you land depends on your niche, how good your videos are, how many revisions the brand wants and whether the brand may also use your video in paid ads (usage rights usually cost extra). Treat these numbers as market estimates, not as a promise of what you will earn.</p>
+<h2>One-off videos vs. recurring work</h2>
+<p>Single videos add up slowly. The bigger step is becoming valuable to a brand so it keeps working with you. Depending on the brand and agreement, that can mean a monthly retainer plus performance bonuses. This is what we focus on in our coaching, and we explain it on the call.</p>
+<h2>What affects your income</h2>
+<ul class="simple-list">
+<li>How many brands you contact and how consistently</li>
+<li>The quality of your portfolio</li>
+<li>Your niche and the brands you target</li>
+<li>Delivery speed and how easy you are to work with</li>
+<li>The hours you can put in next to your job</li>
+</ul>
+<h2>Be careful with big income claims</h2>
+<p>Many sales pages show screenshots of top results. Those are not typical. We show student results as they were posted and say clearly that they are individual. You can see them on our <a href="/results/">Results page</a>, and read our <a href="/earnings-disclaimer/">Earnings Disclaimer</a>.</p>
+<h2>Want to know what is realistic for you?</h2>
+<p>It depends on your starting point and your time. <a href="{BOOK}">Book your call</a> and we will look at your situation together, and tell you honestly if this is a fit.</p>
+<h2>Questions</h2>
+<div class="faq" style="margin:0">{"".join(f'<details class="rv"><summary>{q}</summary><div class="ans"><p>{a}</p></div></details>' for q,a in G2_FAQ)}</div>
+{disc_box()}
+</div></section>
+{cta_band()}
+"""
+write("guide-earnings.html", page("guide-earnings.html","How Much Do UGC Creators Make? Rates and Realistic Income",
+  "What UGC creators charge per video, what affects income, and why big earnings claims need a closer look. A realistic guide for beginners.", g2, extra_head=_ld(G2_FAQ)))
 
 # ====================== LEGAL + UTILITY ======================
 legal.build(write)

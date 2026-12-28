@@ -9,7 +9,7 @@ IG = "https://www.instagram.com/blaze_shetler/"
 TT = "https://www.tiktok.com/@blaze_shetler"
 YT = "https://www.youtube.com/@blaze_shetler"
 LOGO = "https://use.ugckickstarter.com/start/logo.webp"   # same logo as use.ugckickstarter.com/overview
-URLMAP = {"index.html":"/","program.html":"/the-program/","blaze.html":"/blaze-shetler/","results.html":"/results/","how-it-works.html":"/how-it-works/","faq.html":"/faq/","contact.html":"/contact/","terms.html":"/terms/","privacy.html":"/privacy/","cookies.html":"/cookies/","earnings-disclaimer.html":"/earnings-disclaimer/","meta-disclaimer.html":"/meta-disclaimer/"}
+URLMAP = {"index.html":"/","program.html":"/the-program/","blaze.html":"/blaze-shetler/","results.html":"/results/","how-it-works.html":"/how-it-works/","faq.html":"/faq/","contact.html":"/contact/","terms.html":"/terms/","privacy.html":"/privacy/","cookies.html":"/cookies/","earnings-disclaimer.html":"/earnings-disclaimer/","meta-disclaimer.html":"/meta-disclaimer/","guide-start.html":"/how-to-start-ugc/","guide-earnings.html":"/how-much-do-ugc-creators-make/"}
 def yt_watch(yid, t=None):
     return f"https://www.youtube.com/watch?v={yid}" + (f"&t={t}s" if t else "")
 
@@ -56,7 +56,7 @@ def footer():
 <div class="ftr-grid">
 <div><a class="logo" href="/" aria-label="UGC Kickstarter home"><img class="logo-img" src="{LOGO}" alt="UGC Kickstarter" width="140" height="48"></a>
 <p class="about">Coaching, training and deal placement for people with full-time jobs who want to get paid for UGC. No followers needed.</p>{SOCIAL}</div>
-<div><h4>Explore</h4><ul><li><a href="/the-program/">The program</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/results/">Results</a></li><li><a href="/blaze-shetler/">Blaze Shetler</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="/the-program/">The program</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/results/">Results</a></li><li><a href="/blaze-shetler/">Blaze Shetler</a></li><li><a href="/contact/">Contact</a></li><li><a href="/how-to-start-ugc/">How to start UGC</a></li><li><a href="/how-much-do-ugc-creators-make/">What UGC creators earn</a></li></ul></div>
 <div><h4>Legal</h4><ul><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/earnings-disclaimer/">Earnings Disclaimer</a></li><li><a href="/meta-disclaimer/">Meta Disclaimer</a></li><li><button class="cookie-link" data-cookie-settings>Cookie settings</button></li></ul></div>
 </div>
 <div class="legalbox">
@@ -68,6 +68,12 @@ def footer():
 <div class="mbar"><a class="btn btn-primary" href="{BOOK}">Book your call</a></div>
 <script src="/assets/site.js" defer></script>'''
 
+import json as _j
+SITE_LD = '<script type="application/ld+json">' + _j.dumps({"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":SITE+"/#org","name":"UGC Kickstarter","url":SITE+"/","logo":LOGO,"sameAs":[IG,TT,YT]},
+ {"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":"UGC Kickstarter","publisher":{"@id":SITE+"/#org"}},
+ {"@type":"Person","name":"Blaze Shetler","url":SITE+"/blaze-shetler/","sameAs":[IG,TT,YT],"worksFor":{"@id":SITE+"/#org"}}]}) + '</script>'
+
 def page(fname, title, desc, body, cur=None, extra_head=""):
     url = SITE + URLMAP.get(fname, "/" + fname)
     return f'''<!DOCTYPE html>
@@ -78,12 +84,14 @@ def page(fname, title, desc, body, cur=None, extra_head=""):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="UGC Kickstarter">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{SITE}/img/og-image.png">
 <meta name="theme-color" content="#fbfaf7">
 <link rel="icon" type="image/png" href="https://use.ugckickstarter.com/brand/favicon.png">
 <link rel="apple-touch-icon" href="https://use.ugckickstarter.com/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-{extra_head}</head>
+{extra_head}{SITE_LD if fname == 'index.html' else ''}</head>
 <body>
 <a href="#main" class="sr" style="position:absolute;left:-9999px">Skip to content</a>
 {header(cur or fname)}
