@@ -71,8 +71,8 @@ def footer():
 
 import json as _j
 SITE_LD = '<script type="application/ld+json">' + _j.dumps({"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":SITE+"/#org","name":"UGC Kickstarter","url":SITE+"/","logo":LOGO,"sameAs":[IG,TT,YT]},
- {"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":"UGC Kickstarter","publisher":{"@id":SITE+"/#org"}},
+ {"@type":"Organization","@id":SITE+"/#org","name":"UGC Kickstarter","url":SITE+"/","logo":SITE+"/icon-512.png","sameAs":[IG,TT,YT]},
+ {"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":"UGC Kickstarter","alternateName":"UGC Kickstarter","publisher":{"@id":SITE+"/#org"}},
  {"@type":"Person","name":"Blaze Shetler","url":SITE+"/blaze-shetler/","sameAs":[IG,TT,YT],"worksFor":{"@id":SITE+"/#org"}}]}) + '</script>'
 
 def page(fname, title, desc, body, cur=None, extra_head=""):
@@ -88,8 +88,10 @@ def page(fname, title, desc, body, cur=None, extra_head=""):
 <meta property="og:image" content="{SITE}/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{SITE}/img/og-image.png">
 <meta name="theme-color" content="#fbfaf7">
-<link rel="icon" type="image/png" href="https://use.ugckickstarter.com/brand/favicon.png">
-<link rel="apple-touch-icon" href="https://use.ugckickstarter.com/brand/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 {extra_head}{SITE_LD if fname == 'index.html' else ''}</head>

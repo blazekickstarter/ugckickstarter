@@ -67,7 +67,7 @@ home = f"""
 <section class="tint"><div class="wrap">
 <div class="sec-head"><div class="eyebrow">What can you expect?</div><h2>What do you get <span class="serif">inside the program?</span></h2>
 <p class="lead">Personal coaching comes first.</p></div>
-<div class="grid g3">
+<div class="grid g3 prog">
 <div class="card pad rv"><h3>1:1 coaching</h3><p>We guide you personally, step by step. You can always ask your questions.</p></div>
 <div class="card pad rv"><h3>A clear plan</h3><p>Everyone starts from a different place, so we make a plan that fits you and work through it together.</p></div>
 <div class="card pad rv"><h3>Paid deal placement</h3><p>After a call with us, we place you on paid brand deals directly. No cold pitching to land your first one.</p></div>
@@ -120,8 +120,8 @@ home = f"""
 
 {cta_band()}
 """
-write("index.html", page("index.html", "UGC Coaching for People With a 9 to 5 | UGC Kickstarter",
-     "Get paid for UGC around your full-time job. 1:1 coaching, a portfolio and placement on paid brand deals. No followers needed. Book your call.",
+write("index.html", page("index.html", "UGC Kickstarter | UGC Coaching for People With a 9 to 5",
+     "UGC Kickstarter helps you step by step get paid for UGC around your 9 to 5. Real 1:1 coaching, a tight community and live group calls. No followers needed. Book your call.",
      home, extra_head=faq_jsonld(FAQ)))
 
 # ====================== PROGRAM ======================
@@ -299,7 +299,7 @@ how = f"""
 {cta_band()}
 """
 write("how-it-works.html", page("how-it-works.html", "How UGC Coaching Works: From Call to First Paid Deal",
-     "Book a call, make a plan, train, build your portfolio and get placed on paid brand deals, all around your full-time job.", how))
+     "Book a call, make a plan, train, build your portfolio and get placed on paid brand deals, all around your full-time job.", '<div class="allc">' + how + "</div>"))
 
 # ====================== FAQ ======================
 faq = f"""
@@ -443,7 +443,7 @@ for d in ["start", "overview", "book-a-call", "dashboard"]:
 def strategy_page():
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Book your strategy call | UGC Kickstarter</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}/strategy-call/">
-<link rel="icon" href="{APP}/brand/favicon.png"><style>
+<link rel="icon" href="/favicon-48.png"><style>
 html,body{{margin:0;height:100%;background:#F8EEE0;font-family:Outfit,Inter,system-ui,sans-serif}}
 .top{{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#000}}
 .top img{{height:34px;display:block}}.top a.back{{color:#fff;font-size:14px;text-decoration:none;opacity:.8}}
