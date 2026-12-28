@@ -438,6 +438,27 @@ for d in ["start", "overview", "book-a-call", "dashboard"]:
         f.write(redirect_page(d))
     print("wrote", d + "/index.html")
 
+
+# ---- website booking page: embeds the website-only Maxed form (separate funnel from the VSL) ----
+def strategy_page():
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book your strategy call | UGC Kickstarter</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}/strategy-call/">
+<link rel="icon" href="{APP}/brand/favicon.png"><style>
+html,body{{margin:0;height:100%;background:#F8EEE0;font-family:Outfit,Inter,system-ui,sans-serif}}
+.top{{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#000}}
+.top img{{height:34px;display:block}}.top a.back{{color:#fff;font-size:14px;text-decoration:none;opacity:.8}}
+iframe{{display:block;width:100%;height:calc(100% - 56px);border:0}}
+</style></head><body>
+<div class="top"><a href="/"><img src="{LOGO}" alt="UGC Kickstarter"></a><a class="back" href="/">Back to site</a></div>
+<iframe id="f" title="Book your call" allow="clipboard-write"></iframe>
+<noscript><p style="padding:24px"><a href="{MAXED_WEB_FORM}">Open the booking form</a></p></noscript>
+<script>(function(){{var q=new URLSearchParams(location.search);if(!q.get("utm_source"))q.set("utm_source","website");if(!q.get("utm_medium"))q.set("utm_medium","site");
+document.getElementById("f").src="{MAXED_WEB_FORM}?"+q.toString();}})();</script>
+</body></html>"""
+os.makedirs(os.path.join(ROOT,"strategy-call"),exist_ok=True)
+with open(os.path.join(ROOT,"strategy-call","index.html"),"w",encoding="utf-8") as f: f.write(strategy_page())
+print("wrote strategy-call/index.html")
+
 # robots + sitemap + CNAME
 pages = [URLMAP[k].lstrip("/") for k in URLMAP]
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:

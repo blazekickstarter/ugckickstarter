@@ -3,7 +3,8 @@
 
 SITE = "https://ugckickstarter.com"
 APP = "https://use.ugckickstarter.com"                # funnel app on Vercel (start, overview, book-a-call, dashboard)
-BOOK = APP + "/book-a-call"                          # Maxed booking form
+BOOK = SITE + "/strategy-call/"                      # website funnel: own Maxed form (website-apply-ugc-kickstarter)
+MAXED_WEB_FORM = "https://maxed.vip/blazeshetler/website-apply-ugc-kickstarter"
 VSL = "https://use.ugckickstarter.com/start"         # free training video page
 IG = "https://www.instagram.com/blaze_shetler/"
 TT = "https://www.tiktok.com/@blaze_shetler"
