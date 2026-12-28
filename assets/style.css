@@ -379,3 +379,5 @@ section:not(.hero) .btn-row{justify-content:center}
 .bubble.q p{font-size:15px;line-height:1.5;font-weight:500;margin:0}
 .bubble .ico svg{display:block}
 @media(max-width:640px){.bubbles.pain{grid-template-columns:1fr}}
+/* v9: sticky mobile bar button back to full size */
+.mbar .btn{width:100%;min-width:0;padding:13px 22px;font-size:15px}

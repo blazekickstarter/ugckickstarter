@@ -93,7 +93,7 @@ def page(fname, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 {extra_head}{SITE_LD if fname == 'index.html' else ''}</head>
 <body>
 <a href="#main" class="sr" style="position:absolute;left:-9999px">Skip to content</a>
