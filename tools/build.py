@@ -2,6 +2,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
 import legal
+import guides as GD
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -17,8 +18,9 @@ def write(fname, html):
                 f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{url}">'
                 f'<meta http-equiv="refresh" content="0;url={url}"><script>location.replace("{url}"+location.search+location.hash)</script></head>'
                 f'<body><p>Moved to <a href="{url}">{SITE}{url}</a></p></body></html>')
-        with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
-            f.write(stub)
+        if not fname.startswith("guide-"):
+            with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
+                f.write(stub)
         print("wrote", url)
         return
     with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
@@ -109,6 +111,12 @@ home = f"""
 <div class="sec-head center"><div class="eyebrow">Questions</div><h2>Got questions? <span class="serif">No problem!</span></h2></div>
 <div class="faq">{faq_html(FAQ)}</div>
 </div></section>
+
+<section><div class="wrap"><div class="sec-head"><div class="eyebrow">Free guides</div><h2>New to UGC? <span class="serif">Start here.</span></h2></div>
+<div class="bubbles"><a class="bubble rv" href="/how-to-start-ugc/" style="text-decoration:none"><h3>How to start UGC with a full-time job</h3><p>No followers needed. A simple 4-step plan.</p></a>
+<a class="bubble rv" href="/ugc-coaching/" style="text-decoration:none"><h3>UGC coaching: what to look for</h3><p>Coaching vs a course, and the red flags.</p></a>
+<a class="bubble rv" href="/how-to-find-ugc-brand-deals/" style="text-decoration:none"><h3>How to find UGC brand deals</h3><p>The four routes to paid campaigns.</p></a></div>
+<div class="btn-row"><a class="btn btn-ghost" href="/ugc-guides/">All UGC guides</a></div></div></section>
 
 {cta_band()}
 """
@@ -346,6 +354,7 @@ g1 = f"""
 <p>You can learn most of this alone. What takes the longest is finding brands and getting the first deals. In our program, we coach you step by step and place you on paid brand deals directly. <a href="/the-program/">See what is inside the program</a> or <a href="{BOOK}">book your call</a> and we will tell you honestly if it fits.</p>
 <h2>Questions</h2>
 <div class="faq" style="margin:0">{"".join(f'<details class="rv"><summary>{q}</summary><div class="ans"><p>{a}</p></div></details>' for q,a in G1_FAQ)}</div>
+<h2>More UGC guides</h2><ul class="simple-list"><li><a href="/ugc-portfolio-no-experience/">UGC portfolio with no experience</a></li><li><a href="/how-to-find-ugc-brand-deals/">How to find UGC brand deals</a></li><li><a href="/ugc-coaching/">UGC coaching: what to look for</a></li><li><a href="/ugc-guides/">All UGC guides</a></li></ul>
 {disc_box()}
 </div></section>
 {cta_band()}
@@ -382,12 +391,31 @@ g2 = f"""
 <p>It depends on your starting point and your time. <a href="{BOOK}">Book your call</a> and we will look at your situation together, and tell you honestly if this is a fit.</p>
 <h2>Questions</h2>
 <div class="faq" style="margin:0">{"".join(f'<details class="rv"><summary>{q}</summary><div class="ans"><p>{a}</p></div></details>' for q,a in G2_FAQ)}</div>
+<h2>More UGC guides</h2><ul class="simple-list"><li><a href="/is-ugc-legit/">Is UGC legit?</a></li><li><a href="/ugc-creator-europe/">UGC creator in Europe</a></li><li><a href="/ugc-coaching/">UGC coaching: what to look for</a></li><li><a href="/ugc-guides/">All UGC guides</a></li></ul>
 {disc_box()}
 </div></section>
 {cta_band()}
 """
 write("guide-earnings.html", page("guide-earnings.html","How Much Do UGC Creators Make? Rates and Realistic Income",
   "What UGC creators charge per video, what affects income, and why big earnings claims need a closer look. A realistic guide for beginners.", g2, extra_head=_ld(G2_FAQ)))
+
+
+# ====================== GUIDE CLUSTER + HUB ======================
+ALL = GD.GUIDES
+for g in ALL:
+    body, head = GD.render(g, ALL + [dict(slug="/how-to-start-ugc/", title="How to start UGC with a full-time job"), dict(slug="/how-much-do-ugc-creators-make/", title="How much do UGC creators make")])
+    write(g["fname"], page(g["fname"], g["title"], g["desc"], body, extra_head=head))
+cards = [("/ugc-coaching/","UGC coaching: what it is and what to look for"),("/how-to-start-ugc/","How to start UGC with a full-time job"),
+ ("/how-much-do-ugc-creators-make/","How much do UGC creators make?"),("/ugc-portfolio-no-experience/","UGC portfolio with no experience"),
+ ("/how-to-find-ugc-brand-deals/","How to find UGC brand deals"),("/is-ugc-legit/","Is UGC legit? Is it saturated?"),
+ ("/ugc-vs-influencer/","UGC creator vs influencer"),("/ugc-creator-europe/","UGC creator in Europe: UK, NL, Germany")]
+hubhtml = f"""
+<section class="phead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / UGC guides</div>
+<div class="eyebrow">UGC guides</div><h1>Everything you need to know <span class="serif">about getting paid for UGC.</span></h1>
+<p class="lead">Honest, practical guides for beginners with a full-time job, in the US, the UK and Europe.</p></div></section>
+<section style="padding-top:20px"><div class="wrap"><div class="bubbles">{"".join(f'<a class="bubble rv" href="{u}" style="text-decoration:none"><h3>{t}</h3><p>Read the guide</p></a>' for u,t in cards)}</div>{disc_box()}</div></section>
+{cta_band()}"""
+write("guide-hub.html", page("guide-hub.html","UGC Guides: How to Start, Get Paid and Find Brand Deals | UGC Kickstarter","Free UGC guides: how to start with a full-time job, rates, portfolio, finding brand deals, coaching and working from the US, UK and Europe.", hubhtml))
 
 # ====================== LEGAL + UTILITY ======================
 legal.build(write)
@@ -414,7 +442,7 @@ for d in ["start", "overview", "book-a-call", "dashboard"]:
 pages = [URLMAP[k].lstrip("/") for k in URLMAP]
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-            "".join(f"<url><loc>{SITE}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
+            "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>2026-12-28</lastmod></url>\n" for p in pages) + "</urlset>\n")
 with open(os.path.join(ROOT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 with open(os.path.join(ROOT, "CNAME"), "w") as f:
