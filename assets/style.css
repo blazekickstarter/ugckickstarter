@@ -389,3 +389,12 @@ section:not(.hero) .btn-row{justify-content:center}
 .allc .timeline{max-width:760px;margin-left:auto;margin-right:auto}
 .allc .fine{max-width:760px;margin-left:auto;margin-right:auto}
 .allc .card h3{text-align:left}
+/* v11: polish centered heads */
+.phc h1{text-wrap:balance;max-width:820px}
+.phc .lead{text-wrap:balance}
+.phc .crumbs{margin-bottom:12px}
+.phc .eyebrow{justify-content:center}
+.phc .disc{max-width:860px;margin-left:auto;margin-right:auto;text-align:center}
+.timeline{position:relative}
+.allc .tl b{font-size:19px}
+.allc .tl p{max-width:640px}
