@@ -58,14 +58,14 @@ def footer():
 <div><a class="logo" href="/" aria-label="UGC Kickstarter home"><img class="logo-img" src="{LOGO}" alt="UGC Kickstarter" width="140" height="48"></a>
 <p class="about">Coaching, training and deal placement for people with full-time jobs who want to get paid for UGC. No followers needed.</p>{SOCIAL}</div>
 <div><h4>Explore</h4><ul><li><a href="/the-program/">The program</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/results/">Results</a></li><li><a href="/blaze-shetler/">Blaze Shetler</a></li><li><a href="/contact/">Contact</a></li><li><a href="/ugc-guides/">UGC guides</a></li><li><a href="/ugc-coaching/">UGC coaching</a></li><li><a href="/how-to-start-ugc/">How to start UGC</a></li></ul></div>
-<div><h4>Legal</h4><ul><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/earnings-disclaimer/">Earnings Disclaimer</a></li><li><a href="/meta-disclaimer/">Meta Disclaimer</a></li><li><button class="cookie-link" data-cookie-settings>Cookie settings</button></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="{IG}" target="_blank" rel="noopener">Instagram @blaze_shetler</a></li><li><a href="mailto:blaze@ugckickstarter.com">blaze@ugckickstarter.com</a></li><li><a href="{BOOK}">Book your call</a></li></ul></div>
 </div>
 <div class="legalbox">
 <p><b>Earnings disclaimer.</b> {EARNINGS_DISCLAIMER}</p>
 <p><b>Meta disclaimer.</b> {META_DISCLAIMER}</p>
 <p>{org}</p>
-<p>&copy; 2026 UGC Kickstarter. All rights reserved.</p>
-</div></div></footer>
+</div>
+<div class="ftr-bottom"><span>&copy; 2026 UGC Kickstarter. All rights reserved.</span><nav class="ftr-legal" aria-label="Legal"><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/cookies/">Cookie Policy</a><a href="/earnings-disclaimer/">Earnings Disclaimer</a><a href="/meta-disclaimer/">Meta Disclaimer</a><button class="cookie-link" data-cookie-settings>Cookie settings</button></nav></div></div></footer>
 <div class="mbar"><a class="btn btn-primary" href="{BOOK}">Book your call &rarr;</a></div>
 <script src="/assets/site.js" defer></script>'''
 
@@ -93,7 +93,7 @@ def page(fname, title, desc, body, cur=None, extra_head=""):
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=11">
+<link rel="stylesheet" href="/assets/style.css?v=12">
 {extra_head}{SITE_LD if fname == 'index.html' else ''}</head>
 <body>
 <a href="#main" class="sr" style="position:absolute;left:-9999px">Skip to content</a>

@@ -1,11 +1,13 @@
 # Legal page drafts. Yellow [PLACEHOLDERS] must be filled in and a qualified lawyer should review everything before launch.
 from common import *
+import datetime as _dt
 
 CO = "UGC Kickstarter, LLC"
 ADDR = "2600 Napa Valley Way, Columbia, TN"
-EMAIL = ph("CONTACT EMAIL")
+EMAIL = '<a href="mailto:blaze@ugckickstarter.com">blaze@ugckickstarter.com</a>'
 LAW = ph("GOVERNING LAW / JURISDICTION")
-UPDATED = ph("DATE")
+_t = _dt.date.today()
+UPDATED = f"{_t.strftime('%B')} {_t.day}, {_t.year}"   # refreshed on every build/publish
 
 def wrap(title, intro, inner):
     bar = ('<div class="draftbar"><b>Draft for review.</b> Yellow items are placeholders. Fill them in and have a lawyer review this page before launch. '
@@ -29,10 +31,19 @@ TERMS = f'''
 <h2>6. You are an independent business</h2>
 <p>You work for yourself. Nothing in these terms creates an employment, partnership, agency or joint venture relationship between you and us. You are responsible for your own taxes, business registration, insurance, contracts, and for following the rules that apply to you where you live.</p>
 <h2>7. Eligibility</h2>
-<p>You must be at least {ph("MINIMUM AGE, e.g. 18")} years old and able to enter a binding contract to buy our Services. You confirm that the information you give us is accurate. We may decline or end access if we think the Services are not suitable for you or if you break these terms.</p>
+<p>You must be at least 18 years old and able to enter a binding contract to buy our Services. If you are under 18, you may only take part if your parent or legal guardian agrees, and they must be present on our first calls with you. You confirm that the information you give us is accurate. We may decline or end access if we think the Services are not suitable for you or if you break these terms.</p>
 <h2>8. Prices, payment plans and refunds</h2>
 <p>Prices are shared with you before you pay, and are shown in the currency stated at checkout. If you choose a payment plan, you agree to pay each instalment on time. Failed or missed payments may lead to paused access until the balance is settled.</p>
-<p><b>Cancellations and refunds:</b> {ph("INSERT REFUND / CANCELLATION POLICY: for example the length of any refund window, any conditions, and how to request a refund. Confirm with a lawyer, including any statutory withdrawal rights that apply to buyers in the EU, UK or elsewhere.")}</p>
+<h3>Cancellations and refunds</h3>
+<p>These rules apply if you are a consumer, meaning you buy the Services for personal use and not for a business.</p>
+<ul>
+<li><b>Right to withdraw.</b> You can cancel your purchase without giving a reason within 14 days after you bought it.</li>
+<li><b>How to withdraw.</b> Email us at {EMAIL} and tell us clearly that you want to withdraw. We will confirm that we received your message as soon as we can.</li>
+<li><b>Your refund.</b> If you withdraw within the 14 days, you get back 100% of what you paid. We pay it back as soon as possible and no later than 14 days after we receive your withdrawal, to the same account or payment method you used to pay, unless we agree another method with you in writing.</li>
+<li><b>If you already started.</b> If you asked us to start the Services within the 14 days and you already used part of them, you pay for the part we already delivered. You get a refund for the part we have not delivered yet. We will tell you the exact amounts before we refund you.</li>
+<li><b>Services that start right away.</b> Some of our Services are digital, such as training videos and other course materials. If you clearly ask us to start during the 14 days and confirm this when you pay, you agree that your right to withdraw ends once the Services have been fully delivered, which is when you have received everything you ordered.</li>
+<li><b>After you withdraw.</b> You can no longer use the digital content and other materials you received, and you must return any documents or materials we gave you within 14 days.</li>
+</ul>
 <h2>9. Your responsibilities</h2>
 <ul><li>Use the Services lawfully and honestly.</li><li>Do the work the program asks of you. The program works through your effort.</li><li>Follow brand briefs, platform rules, advertising disclosure rules and any laws that apply to the content you create, including disclosing paid partnerships where required.</li><li>Do not share your login or the program materials with others.</li></ul>
 <h2>10. Intellectual property</h2>
@@ -53,7 +64,7 @@ TERMS = f'''
 <h2>17. Suspension and termination</h2>
 <p>We may suspend or end your access if you break these terms or if we reasonably believe your use harms us, the community or others. You can stop using the Services at any time, subject to the payment and refund terms above.</p>
 <h2>18. Governing law and disputes</h2>
-<p>These terms are governed by the laws of {LAW}. Any dispute will be handled by the courts of {ph("COURT / VENUE")}, unless the law where you live gives you the right to bring a claim somewhere else. {ph("OPTIONAL: arbitration / dispute resolution clause, only if a lawyer recommends it")}</p>
+<p>These terms are governed by the laws of {LAW}. Any dispute will be handled by the courts of {ph("COURT / VENUE")}, unless the law where you live gives you the right to bring a claim somewhere else.</p>
 <h2>19. Changes to these terms</h2>
 <p>We may update these terms from time to time. The updated version applies from the date shown at the top of this page. If you keep using the Services after that date, you accept the changes.</p>
 <h2>20. Contact</h2>
@@ -62,7 +73,7 @@ TERMS = f'''
 
 PRIVACY = f'''
 <h2>1. Who is responsible for your data</h2>
-<p>{CO}, {ADDR} ("we", "us") is responsible for the personal data described in this policy. Contact us about privacy at {EMAIL}. {ph("If required, add EU/UK representative or Data Protection Officer details")}</p>
+<p>{CO}, {ADDR} ("we", "us") is responsible for the personal data described in this policy. Contact us about privacy at {EMAIL}.</p>
 <h2>2. What we collect</h2>
 <h3>Information you give us</h3>
 <ul><li><b>When you book a call or fill in a form:</b> your name, email address, phone number, social media handle, and your answers to our questions (for example about your job, goals and experience).</li>
@@ -92,7 +103,7 @@ PRIVACY = f'''
 <h2>8. Marketing messages</h2>
 <p>You can unsubscribe from emails using the link in any email, and stop SMS or message follow-ups by replying STOP or telling us. We will still send necessary messages about a booking or purchase.</p>
 <h2>9. Children</h2>
-<p>Our Services are not directed at anyone under {ph("18")}. We do not knowingly collect data from them. If you think a child has given us data, contact us and we will delete it.</p>
+<p>Our Services are meant for adults. People under 18 can only take part together with a parent or legal guardian, who must be present on our first calls. We do not knowingly collect data from children without a parent or guardian involved. If you think a child has given us data without this, contact us and we will delete it.</p>
 <h2>10. Security</h2>
 <p>We use reasonable technical and organizational measures to protect your data. No online system is completely secure, so we cannot guarantee absolute security.</p>
 <h2>11. Changes to this policy</h2>
@@ -110,7 +121,7 @@ COOKIES = f'''
 <h2>Categories we use</h2>
 <table><tr><th>Category</th><th>What it does</th><th>Examples</th><th>Duration</th></tr>
 <tr><td>Necessary</td><td>Remembers your cookie choice and keeps the site working. Always on.</td><td>ugck_consent_v1 (local storage, set by us)</td><td>Until you clear your browser data</td></tr>
-<tr><td>Statistics</td><td>Anonymous data about how visitors use the site. Only after you accept.</td><td>{ph("ANALYTICS TOOL, if any. Remove this row if none is used")}</td><td>{ph("DURATION")}</td></tr>
+<tr><td>Statistics</td><td>Anonymous data about how visitors use the site. Only after you accept.</td><td>Google Analytics</td><td>Until you clear your browser data</td></tr>
 <tr><td>Marketing</td><td>Lets Meta measure and personalize our ads, and measure what happens after you click one. Only after you accept.</td><td>Meta Pixel (e.g. _fbp, _fbc)</td><td>Up to 90 days</td></tr>
 <tr><td>Embedded video</td><td>Videos only load when you press play, using YouTube's privacy-enhanced mode. YouTube may then set its own cookies.</td><td>youtube-nocookie.com</td><td>Set by YouTube</td></tr></table>
 <h2>Other websites we link to</h2>
@@ -134,7 +145,7 @@ EARNINGS = f'''
 <li><b>Placement is not guaranteed.</b> We help place students on brand deals, but we cannot promise that any brand will work with you.</li>
 </ul>
 <h2>Testimonials</h2>
-<p>Testimonials come from real students and are shared with their permission or from public community posts. They reflect each person's own experience, and no testimonial is a guarantee that you will get the same outcome. Students may have received free products, discounts or other benefits as part of a campaign. {ph("Confirm whether any featured students received incentives for their testimonials, and disclose it here if so")}</p>
+<p>Testimonials come from real students and are shared with their permission or from public community posts. They reflect each person's own experience, and no testimonial is a guarantee that you will get the same outcome. Students either recorded their testimonial freely with Blaze, or received free coaching calls in return.</p>
 <p>Please also read our <a href="/terms/">Terms of Service</a>.</p>
 '''
 
