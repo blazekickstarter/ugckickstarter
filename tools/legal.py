@@ -1,8 +1,8 @@
 # Legal page drafts. Yellow [PLACEHOLDERS] must be filled in and a qualified lawyer should review everything before launch.
 from common import *
 
-CO = ph("COMPANY LEGAL NAME")
-ADDR = ph("COMPANY ADDRESS")
+CO = "UGC Kickstarter, LLC"
+ADDR = "2600 Napa Valley Way, Columbia, TN"
 EMAIL = ph("CONTACT EMAIL")
 LAW = ph("GOVERNING LAW / JURISDICTION")
 UPDATED = ph("DATE")

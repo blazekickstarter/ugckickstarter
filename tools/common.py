@@ -52,7 +52,7 @@ def header(cur):
 </div></header>'''
 
 def footer():
-    org = f'UGC Kickstarter is operated by {ph("COMPANY LEGAL NAME")}, {ph("COMPANY ADDRESS")}.'
+    org = f'UGC Kickstarter is operated by UGC Kickstarter, LLC, 2600 Napa Valley Way, Columbia, TN.'
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
 <div><a class="logo" href="/" aria-label="UGC Kickstarter home"><img class="logo-img" src="{LOGO}" alt="UGC Kickstarter" width="140" height="48"></a>
