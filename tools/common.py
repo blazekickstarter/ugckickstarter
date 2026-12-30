@@ -15,7 +15,7 @@ def yt_watch(yid, t=None):
     return f"https://www.youtube.com/watch?v={yid}" + (f"&t={t}s" if t else "")
 
 # Set to False once the yellow placeholders in the legal pages are filled in and a lawyer has reviewed them.
-SHOW_DRAFT_BAR = True
+SHOW_DRAFT_BAR = False
 
 
 SOCIAL = (f'<div class="social">'
