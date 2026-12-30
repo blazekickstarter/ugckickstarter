@@ -165,7 +165,6 @@ program = f"""
 <li>Want a guaranteed income or a get-rich-quick plan</li><li>Do not want to make videos</li><li>Cannot spare a few focused hours each week</li><li>Would put yourself in financial hardship to join</li></ul></div>
 </div>
 <div class="center" style="margin-top:34px"><p class="lead">Not sure which side you are on? That is what the free call is for.</p></div>
-{disc_box()}
 </div></section>
 
 {cta_band()}
@@ -261,7 +260,6 @@ results = f"""
 {fig("dj")}{fig("stu-4")}{fig("stu-28")}
 {fig("rachel-focus")}{fig("paul-400")}{fig("paul-3")}
 </div>
-{disc_box("Some students on this page started with prior sales, business or content experience and some did not. Your starting point, effort and circumstances will be different.")}
 </div></section>
 
 <section><div class="wrap">
@@ -288,7 +286,6 @@ how = f"""
 <div class="tl rv"><b>Step 3. Train and build</b><p>You work through the training at your own pace and record demo videos for your portfolio. We review your work and help you improve it.</p></div>
 <div class="tl rv"><b>Step 4. We place you on paid brand deals</b><p>After a call with us, we place you on paid brand deals directly. No cold pitching to land your first campaign.</p></div>
 </div>
-<p class="fine" style="margin-top:10px">Placement is not guaranteed. Brands decide who they work with, and your results depend on your effort and circumstances. See the <a href="/earnings-disclaimer/">Earnings Disclaimer</a>.</p>
 </div></section>
 
 <section class="tint"><div class="wrap"><div class="grid g2">
