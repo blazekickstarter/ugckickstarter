@@ -5,7 +5,7 @@ import datetime as _dt
 CO = "UGC Kickstarter, LLC"
 ADDR = "2600 Napa Valley Way, Columbia, TN"
 EMAIL = '<a href="mailto:blaze@ugckickstarter.com">blaze@ugckickstarter.com</a>'
-LAW = ph("GOVERNING LAW / JURISDICTION")
+LAW = "the State of Tennessee"
 _t = _dt.date.today()
 UPDATED = f"{_t.strftime('%B')} {_t.day}, {_t.year}"   # refreshed on every build/publish
 
@@ -58,13 +58,13 @@ TERMS = f'''
 <h2>14. Disclaimers</h2>
 <p>To the fullest extent allowed by law, the Services are provided "as is" and "as available" without warranties of any kind, whether express or implied, including fitness for a particular purpose and non-infringement. We do not promise that the Services will be uninterrupted or error-free.</p>
 <h2>15. Limitation of liability</h2>
-<p>To the fullest extent allowed by law, we are not liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, lost income, lost opportunities or lost data, arising from your use of the Services. Our total liability for any claim related to the Services is limited to the amount you paid us for the Services in the {ph("e.g. 12")} months before the claim arose. Nothing in these terms limits liability that cannot be limited by law.</p>
+<p>To the fullest extent allowed by law, we are not liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, lost income, lost opportunities or lost data, arising from your use of the Services. Our total liability for any claim related to the Services is limited to the amount you paid us for the Services in the 6 months before the claim arose. Nothing in these terms limits liability that cannot be limited by law.</p>
 <h2>16. Indemnity</h2>
 <p>You agree to cover and hold us harmless from claims, losses and costs that come from your breach of these terms, your content, or your dealings with brands and platforms, to the extent the law allows.</p>
 <h2>17. Suspension and termination</h2>
 <p>We may suspend or end your access if you break these terms or if we reasonably believe your use harms us, the community or others. You can stop using the Services at any time, subject to the payment and refund terms above.</p>
 <h2>18. Governing law and disputes</h2>
-<p>These terms are governed by the laws of {LAW}. Any dispute will be handled by the courts of {ph("COURT / VENUE")}, unless the law where you live gives you the right to bring a claim somewhere else.</p>
+<p>These terms are governed by the laws of {LAW}. Any dispute will be handled by the courts of Maury County, Tennessee, unless the law where you live gives you the right to bring a claim somewhere else.</p>
 <h2>19. Changes to these terms</h2>
 <p>We may update these terms from time to time. The updated version applies from the date shown at the top of this page. If you keep using the Services after that date, you accept the changes.</p>
 <h2>20. Contact</h2>
