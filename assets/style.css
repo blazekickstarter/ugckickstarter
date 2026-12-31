@@ -406,3 +406,8 @@ section:not(.hero) .btn-row{justify-content:center}
 .ftr-legal .cookie-link{text-decoration:none}
 @media(max-width:760px){.ftr-legal{justify-content:flex-start}}
 .legal h3{margin:22px 0 8px;font-size:18px}
+
+/* v13: trust section, 4 cards in one row */
+.bubbles.trust4{grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.bubbles.trust4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.bubbles.trust4{grid-template-columns:1fr}}
